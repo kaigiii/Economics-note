@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>經濟學期中重點</title>
+<style>
+:root{
+  --bg:#faf7f2; --panel:#ffffff; --ink:#2b2420; --muted:#6f6359; --line:#e6ddd1;
+  --accent:#8a4b2a; --accent-soft:#f3e6db; --hl:#fff1b8; --warn:#b3261e; --warn-soft:#fdeceb;
+  --ok:#2f6b3a; --ok-soft:#e7f3e8; --blue:#2b5c8a; --blue-soft:#e6eef7;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1b1816; --panel:#24201d; --ink:#ece4da; --muted:#a99c8f; --line:#3a332d;
+    --accent:#e0a37a; --accent-soft:#3a2b22; --hl:#5a4a12; --warn:#ff8a80; --warn-soft:#3d2120;
+    --ok:#8fd19a; --ok-soft:#1f3323; --blue:#8fb8e3; --blue-soft:#1f2a37;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1b1816; --panel:#24201d; --ink:#ece4da; --muted:#a99c8f; --line:#3a332d;
+  --accent:#e0a37a; --accent-soft:#3a2b22; --hl:#5a4a12; --warn:#ff8a80; --warn-soft:#3d2120;
+  --ok:#8fd19a; --ok-soft:#1f3323; --blue:#8fb8e3; --blue-soft:#1f2a37;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.layout{display:grid;grid-template-columns:250px 1fr;max-width:1200px;margin:0 auto}
+nav{position:sticky;top:0;height:100vh;overflow:auto;padding:24px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:15px;margin:0 0 8px;color:var(--accent)}
+nav a{display:block;color:var(--ink);text-decoration:none;padding:4px 8px;border-radius:6px}
+nav a:hover{background:var(--accent-soft)}
+nav .sub{padding-left:20px;color:var(--muted);font-size:13px}
+main{padding:24px 32px 80px;min-width:0}
+header.top{border-bottom:2px solid var(--accent);margin-bottom:24px;padding-bottom:12px}
+header.top h1{margin:0;font-size:28px}
+header.top p{margin:4px 0 0;color:var(--muted)}
+section{margin:40px 0}
+h2.sec{font-size:24px;border-left:6px solid var(--accent);padding-left:12px;margin:0 0 6px}
+.src{color:var(--muted);font-size:13px;margin:0 0 16px}
+h3{font-size:19px;margin:28px 0 10px;color:var(--accent)}
+h4{font-size:16px;margin:18px 0 6px}
+p,li{margin:4px 0}
+ul,ol{padding-left:22px;margin:6px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.grid .card{margin:0}
+.card h4{margin-top:0}
+mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
+.key{font-weight:700;color:var(--accent)}
+.tip{background:var(--blue-soft);border-left:4px solid var(--blue);padding:10px 14px;border-radius:6px;margin:12px 0}
+.warn{background:var(--warn-soft);border-left:4px solid var(--warn);padding:10px 14px;border-radius:6px;margin:12px 0}
+.ok{background:var(--ok-soft);border-left:4px solid var(--ok);padding:10px 14px;border-radius:6px;margin:12px 0}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:10px;background:var(--warn);color:var(--bg);margin-right:6px;vertical-align:2px}
+.tbl{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;background:var(--panel);font-size:15px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:6px}
+.seat{display:flex;flex-wrap:wrap;gap:16px;margin:10px 0}
+.seat svg{background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.seat figure{margin:0}
+.seat figcaption{font-size:13px;color:var(--muted);text-align:center;max-width:260px}
+svg text{fill:var(--ink);font-size:12px;font-family:inherit}
+svg .ring{fill:none;stroke:var(--muted);stroke-width:1.5}
+svg .host{fill:var(--accent);font-weight:700}
+.themebtn{position:fixed;right:16px;bottom:16px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:20px;padding:6px 12px;cursor:pointer;font-size:13px}
+.fig{margin:14px 0}
+.fig img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);cursor:zoom-in;background:#fff}
+.fig figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin:12px 0}
+.figs .fig{margin:0}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:12px 0}
+.gallery .fig{margin:0}
+svg .tbl{fill:none;stroke:var(--muted);stroke-width:1.5}
+svg .wall{stroke:var(--muted);stroke-width:2}
+svg .tri{fill:none;stroke:var(--accent);stroke-width:1.6}
+svg .num{font-size:13px}
+svg .host{font-size:12px}
+svg .muted{fill:var(--muted);font-size:11px}
+.muted-note{font-size:13px;color:var(--muted)}
+#lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh}
+#lb::backdrop{background:rgba(0,0,0,.82)}
+#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;background:#fff}
+#lb p{color:#eee;text-align:center;margin:6px 0 0;font-size:14px}
+main a{color:var(--blue)}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:12px 16px}
+  main{padding:16px 16px 80px}
+  header.top h1{font-size:23px}
+}
+@media print{nav,.themebtn{display:none}.layout{display:block}details{break-inside:avoid}details>*{display:block}}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav>
+  <h2>目錄</h2>
+  <a href="#info">ⓘ 考試資訊</a>
+  <a href="#quick">★ 考前速記＋公式</a>
+  <a href="#confuse">⚡ 易混淆觀念</a>
+  <a href="#ch1">Ch1 Welcome to Economics</a>
+  <a href="#ch2">Ch2 Choice & Scarcity</a>
+  <a href="#ch3">Ch3 Demand & Supply</a>
+  <a class="sub" href="#shift">Shift 因素</a>
+  <a class="sub" href="#control">Price ceiling / floor</a>
+  <a class="sub" href="#surplus">Surplus & DWL</a>
+  <a href="#ch4">Ch4 Labor & Financial</a>
+  <a href="#ch5">Ch5 Elasticity</a>
+  <a class="sub" href="#midpoint">Midpoint 計算</a>
+  <a class="sub" href="#tax">Tax incidence</a>
+  <a href="#ch6">Ch6 Consumer Choices</a>
+  <a href="#appb">Appendix B 無異曲線</a>
+  <a href="#essay">✍ 申論題準備</a>
+  <a class="sub" href="#essay-mw">最低工資</a>
+  <a class="sub" href="#essay-birth">少子化</a>
+  <a href="#calc">🧮 計算題練習</a>
+  <a href="#mcq">✎ 英文選擇題練習</a>
+  <a href="#terms">📖 Key Terms 全表</a>
+</nav>
+
+<main>
+<header class="top">
+  <h1>經濟學 Economics　期中考重點整理</h1>
+  <p>OpenStax <i>Principles of Economics 3e</i> Ch1–Ch6 ＋ Appendix B｜朱宇倩老師（EMI 全英授課）</p>
+  <p>英文術語保留原文（考卷是英文），中文說明輔助理解。<mark>黃底</mark>＝最常考的關係與數字。點圖可放大。</p>
+</header>
+
+<section id="info">
+<h2 class="sec">ⓘ 考試資訊（Ch6 講義 “About Mid-term”）</h2>
+<div class="grid">
+<div class="card"><h4>時間</h4><p>“Next Monday”（Ch6 上完的下週一）<b>13:20–16:20</b></p></div>
+<div class="card"><h4>選擇題 80%</h4><p><mark>40 題 multiple-choice</mark>，出自 <b>Ch1–Ch6 的 prep 與 homework</b>。課程介紹也說：“All exam questions will be from the test bank, which will be in your exercises/quizzes.” → <b>把 Moodle 上的 prep / homework / quiz 再做一遍是最有效的準備。</b></p></div>
+<div class="card"><h4>申論題 20%</h4><p><mark>2 題：最低工資（minimum wage）與少子化（low birth rate）</mark>。不會用英文表達時<b>可以用中文</b>。→ 見 <a href="#essay">✍ 申論題準備</a></p></div>
+</div>
+<div class="tip"><b>老師的申論題要求：</b>要有組織、結構、段落（不要一段到底）；做<b>擴散性思考</b>：<b>正面 vs 反面、長期 vs 短期、勞工 vs 廠商、橫向比較 vs 縱向比較、時機、產業</b>；多運用<b>廣被熟知的基本觀念架構</b>；最後要有<b>自己的看法與結論及理由（價值觀判斷）</b>。</div>
+<details><summary>考試規則（避免違規）</summary><ul>
+<li>不得攜帶或放置手機、穿戴裝置於座位四周（關機也不行）。桌面只能有文具與考卷，名牌插入插槽。</li>
+<li>遲到 30 分鐘以上不得入場；1 小時後可交卷。</li>
+<li>答卷要<b>註明 A/B 卷</b>；用<b>藍、黑色原子筆或鋼筆，不得用擦擦筆</b>；考卷與答卷同時交回。</li>
+</ul></details>
+</section>
+
+<section id="quick">
+<h2 class="sec">★ 考前速記＋公式總整理</h2>
+<div class="tbl"><table>
+<tr><th>主題</th><th>必背</th></tr>
+<tr><td>Economics</td><td>study of how humans make choices under conditions of <b>scarcity</b>（稀缺：wants &gt; available resources）</td></tr>
+<tr><td>Division of labor 好處（3）</td><td>① focus on areas of advantage（natural factors & skills）② encourages learning & inventing ③ <b>economies of scale</b>（產量↑ → 平均成本↓）</td></tr>
+<tr><td>Micro vs Macro</td><td>Micro：households, workers, firms｜Macro：growth, unemployment, inflation, trade balance</td></tr>
+<tr><td>Monetary vs Fiscal</td><td>Monetary：interest rates, credit, borrowing → <b>central bank</b>｜Fiscal：government spending & taxes → <b>legislative body</b></td></tr>
+<tr><td>3 economic systems</td><td>Traditional（最古老、職業傳家）／Command（政府決策、擁有資源；古埃及、Cuba、North Korea）／Market（decentralized、private ownership）；現實多為 <b>mixed</b></td></tr>
+<tr><td>Opportunity cost</td><td>value of the <b>next best alternative</b>；budget constraint 的<mark>slope = P(橫軸) / P(縱軸)</mark>＝橫軸商品的機會成本</td></tr>
+<tr><td>Budget constraint 公式</td><td><mark>Budget = P₁×Q₁ + P₂×Q₂</mark>；Alphonso：$10 = $2×Burgers + $0.5×Bus → Burgers = 5 − 0.25×Bus</td></tr>
+<tr><td>Sunk cost</td><td>過去已發生、無法回收 → <b>決策時應忽略</b></td></tr>
+<tr><td>PPF</td><td>曲線（bowed out）因 <b>law of diminishing returns / increasing opportunity cost</b>；線上＝productive efficiency；線內＝inefficient；線外＝unattainable；經濟成長 → PPF 外移</td></tr>
+<tr><td>Comparative advantage</td><td><b>lower opportunity cost</b>（≠ absolute advantage＝能生產更多）</td></tr>
+<tr><td>Positive vs Normative</td><td>Positive：描述 what is（可驗證）｜Normative：what <b>should</b> be（意見）</td></tr>
+<tr><td>Law of demand / supply</td><td>P↑ → Qd↓（inverse）｜P↑ → Qs↑（positive）；皆假設 <b>ceteris paribus</b></td></tr>
+<tr><td>Equilibrium</td><td><mark>Qd = Qs</mark>；P &gt; Pe → surplus（excess supply）；P &lt; Pe → shortage（excess demand）</td></tr>
+<tr><td>Demand shifters（6）</td><td>tastes, population (size/composition), income, prices of substitutes/complements, expectations（<b>本身價格不是</b>）</td></tr>
+<tr><td>Supply shifters</td><td>natural conditions, input prices, technology, government policies（taxes, regulations, subsidies）</td></tr>
+<tr><td>4-step process</td><td>① draw original ② demand or supply? ③ shift right or left? ④ compare new equilibrium</td></tr>
+<tr><td>Price ceiling / floor</td><td>Ceiling（上限，低於 Pe 才有效）→ <b>shortage</b>（rent control）｜Floor（下限，高於 Pe 才有效）→ <b>surplus</b>（minimum wage、農產品保價）</td></tr>
+<tr><td>Surplus</td><td>CS = WTP − price paid（需求線下、價格上）｜PS = price received − min acceptable（價格下、供給線上）｜<b>Social surplus = CS + PS</b>，在均衡時最大；價格管制 → <b>deadweight loss</b></td></tr>
+<tr><td>Labor demand = derived demand</td><td>勞動需求來自產品需求；technology 可為 substitute（低技術↓）或 complement（高技術↑）</td></tr>
+<tr><td>Financial market</td><td>Price = <b>interest rate</b>；Supply = savers（lenders）；Demand = borrowers；Usury law＝利率上限（台灣：放款 16%、信用卡 15%）</td></tr>
+<tr><td>Price elasticity</td><td><mark>%ΔQ / %ΔP</mark>，demand 取絕對值；&gt;1 elastic、=1 unitary、&lt;1 inelastic</td></tr>
+<tr><td>Midpoint method</td><td><mark>%ΔQ = (Q₂−Q₁)/[(Q₂+Q₁)/2] ×100；%ΔP = (P₂−P₁)/[(P₂+P₁)/2] ×100</mark></td></tr>
+<tr><td>Polar cases</td><td>Perfectly elastic＝<b>horizontal</b>（∞）｜Perfectly inelastic＝<b>vertical</b>（0）｜Constant unitary：demand 為<b>曲線</b>、supply 為<b>過原點直線</b></td></tr>
+<tr><td>Elasticity & revenue</td><td>Elastic：P↑ → TR↓｜Inelastic：P↑ → TR↑｜Unitary：TR 不變</td></tr>
+<tr><td>Tax incidence</td><td>稅負落在 <mark>比較 inelastic 的那一方</mark>；兩邊越 elastic → 稅收越少</td></tr>
+<tr><td>Short vs long run</td><td>Elasticity 短期較小、長期較大；短期價格波動大，長期數量變動大</td></tr>
+<tr><td>Other elasticities</td><td>Income elasticity：normal &gt;0、<b>inferior &lt;0</b>｜Cross-price：<b>substitutes &gt;0、complements &lt;0</b>｜Wage elasticity of labor supply｜Elasticity of savings（約 0~0.4，inelastic）</td></tr>
+<tr><td>Utility maximizing</td><td><mark>MU₁/P₁ = MU₂/P₂</mark>（consumer equilibrium）；MU = ΔTU / ΔQ</td></tr>
+<tr><td>Price ↑ 的兩個效果</td><td>Substitution effect（買相對便宜的）＋ Income effect（購買力下降）—<b>永遠同時發生</b></td></tr>
+<tr><td>Behavioral econ</td><td>loss aversion（損失痛苦≈收益的 <b>2.25 倍</b>，Kahneman & Tversky 1979）、mental accounting、fungible、nudges（opt-out）、present bias</td></tr>
+<tr><td>Indifference curve</td><td>同一曲線 utility 相同；downward sloping、<b>convex to origin</b>（diminishing MU）；最佳點＝與 budget line <b>tangent</b>；slope＝MRS</td></tr>
+</table></div>
+</section>
+
+<section id="confuse">
+<h2 class="sec">⚡ 易混淆觀念（選擇題最愛）</h2>
+<div class="tbl"><table>
+<tr><th>容易搞混</th><th>正確區分</th></tr>
+<tr><td>Demand vs Quantity demanded</td><td>Demand＝整條曲線；Qd＝曲線上一點。<b>自身價格變動 → movement along the curve（change in Qd）</b>；其他因素變動 → <b>shift</b>（change in demand）</td></tr>
+<tr><td>Shift vs Movement</td><td>一條線 shift 只會造成<b>沿著另一條線移動</b>，絕不會讓另一條線也 shift（Lee 的錯誤）。例：蘋果有益健康 → demand shift right → 供給者是 <b>increase quantity supplied</b>（不是 increase supply）</td></tr>
+<tr><td>兩條線同時移動</td><td>通常只能確定 P 或 Q 其中一個方向，另一個不確定（Postal Service：Q 確定↓，P 不確定）</td></tr>
+<tr><td>Normal vs Inferior good</td><td>Income↑：normal → demand 右移；inferior → demand 左移（generic groceries、used cars、hamburgers）</td></tr>
+<tr><td>Substitute vs Complement</td><td>替代品價格↑ → 本商品 demand↑；互補品價格↑ → 本商品 demand↓</td></tr>
+<tr><td>Comparative vs Absolute advantage</td><td>Comparative＝機會成本較低；Absolute＝產量較多。貿易依 comparative advantage 分工</td></tr>
+<tr><td>Productive vs Allocative efficiency</td><td>Productive＝在 PPF 上（任一點）；Allocative＝PPF 上<b>社會最想要</b>的那一點（只有一個）</td></tr>
+<tr><td>Budget constraint vs PPF</td><td>相同：都顯示 tradeoff。不同：①BC 直線（相對價格固定），PPF 彎曲（diminishing returns）②PPF 軸上沒有具體數字</td></tr>
+<tr><td>Budget constraint vs Opportunity set</td><td>BC＝邊界（花光所有錢）；Opportunity set＝線上＋線內所有買得起的組合</td></tr>
+<tr><td>Elasticity vs Slope</td><td>直線 demand 的 slope 固定，但 elasticity <b>沿線改變</b>（上方 elastic、下方 inelastic；例 0.45 vs 1.47）</td></tr>
+<tr><td>Price ceiling 位置</td><td>Ceiling 要<b>低於</b>均衡才有影響（binding）；Floor 要<b>高於</b>均衡才 binding；minimum wage 若低於均衡＝<b>nonbinding</b></td></tr>
+<tr><td>Price control 的移轉</td><td>Ceiling：PS 移給 CS（消費者喜歡）；Floor：CS 移給 PS（生產者喜歡）；兩者都產生 DWL</td></tr>
+<tr><td>Income effect 的 “income”</td><td>不是真的收入改變，而是價格變動造成的<b>購買力</b>改變</td></tr>
+<tr><td>Diminishing MU vs Diminishing returns</td><td>Diminishing MU 是 diminishing returns 的<b>特例</b></td></tr>
+</table></div>
+</section>
+
+<!-- ================= CH1 ================= -->
+<section id="ch1">
+<h2 class="sec">Ch1　Welcome to Economics!</h2>
+<p class="src">1.1 What is economics｜1.2 Micro & Macro｜1.3 Theories & models｜1.4 Economic systems</p>
+<h3>1.1 What Is Economics</h3>
+<ul>
+<li><b>Economics</b>：the study of how humans make choices under conditions of <b>scarcity</b>（個人、家庭、企業、社會的決策）。</li>
+<li><b>Scarcity</b>：human wants for goods, services and resources <b>exceed what is available</b>.</li>
+<li><b>Adam Smith</b>《<b>The Wealth of Nations</b>》（<mark>1776</mark>）提出分工（division of labor）。</li>
+<li><b>Division of labor</b>：工人分配生產任務。<b>Specialization</b>：專注於適合的任務。</li>
+<li>分工使產量增加的三個原因：① focus on areas of advantage ② learn and invent ③ take advantage of <b>economies of scale</b>。</li>
+<li>分工與專業化<b>只有在人們能在市場上買到自己沒生產的東西時才可行</b>。</li>
+<li>FRED 網站有近 40 萬個經濟與社會變數資料。Nobel：Duflo、Banerjee、Kremer（以實驗方法研究貧窮）。</li>
+</ul>
+<h3>1.2 Microeconomics and Macroeconomics</h3>
+<div class="grid">
+<div class="card"><h4>Microeconomics 個體</h4><p>actions of particular agents：households, workers, business firms, industries</p></div>
+<div class="card"><h4>Macroeconomics 總體</h4><p>economy as a whole：growth, unemployment, inflation, trade balance</p></div>
+<div class="card"><h4>Monetary policy</h4><p>interest rates, availability of credit, borrowing；由 <b>central bank</b> 決定</p></div>
+<div class="card"><h4>Fiscal policy</h4><p>government spending and taxes；由 <b>legislative body</b> 決定</p></div>
+</div>
+<h3>1.3 Theories and Models</h3>
+<ul>
+<li><b>John Maynard Keynes</b>：economics teaches you <b>how to think, not what to think</b>.</li>
+<li><b>Theory</b>：simplified representation of how two or more variables interact；好理論夠簡單又抓住重點。本課程 model 與 theory 互用。</li>
+<li>A theory is <b>not an illustration of the answer</b>; it is a <b>tool for determining the answer</b>.</li>
+<li><b>Circular flow diagram</b>：households 與 firms 在 <b>goods and services market</b>（家庭買、企業賣）與 <b>labor market</b>（家庭提供勞動、領工資）互動。</li>
+</ul>
+<figure class="fig"><img src="img/c1_14.jpg" alt="Circular flow diagram" loading="lazy"><figcaption>Circular Flow Diagram</figcaption></figure>
+<h3>1.4 Economic Systems</h3>
+<div class="tbl"><table>
+<tr><th>System</th><th>特徵</th><th>例子</th></tr>
+<tr><td>Traditional economy</td><td><b>最古老</b>；農業為主、照傳統做事；職業傳家；生產即消費；進步少</td><td>部分亞洲、非洲、南美</td></tr>
+<tr><td>Command economy</td><td>政府下達經濟決策、<b>政府擁有資源</b>；決定生產什麼、價格、工資；免費提供醫療教育</td><td>Ancient Egypt、medieval manor、communism；現今 <b>Cuba、North Korea</b></td></tr>
+<tr><td>Market economy</td><td>決策分散（decentralized）、私人擁有資源、依需求供給；<b>private enterprise</b></td><td>New York Stock Exchange</td></tr>
+</table></div>
+<ul>
+<li>現實多為 <b>mixed</b>：U.S. 偏 market 端；歐洲、拉美政府介入較多；<b>China、Russia</b> 雖朝市場化，仍較靠近 command 端。</li>
+<li><b>沒有絕對自由的市場</b>，regulations 定義遊戲規則；高度管制經濟常有 <b>underground economy / black market</b>。</li>
+<li><b>Globalization</b>：買賣跨越國界；<b>Exports</b>＝國內生產賣到國外；<b>Imports</b>＝國外生產在國內賣；<b>GDP</b>＝總生產規模。</li>
+</ul>
+</section>
+
+<!-- ================= CH2 ================= -->
+<section id="ch2">
+<h2 class="sec">Ch2　Choice in a World of Scarcity</h2>
+<p class="src">2.1 Budget constraint｜2.2 PPF & social choices｜2.3 Objections to the economic approach</p>
+<h3>2.1 Budget Constraint 與 Opportunity Cost</h3>
+<ul>
+<li><b>Budget constraint</b>：花光所有收入時，買得起的所有組合（<b>opportunity set 的邊界</b>）。</li>
+<li><b>Opportunity set</b>：買得起的所有組合（不必花光）。線外買不起。</li>
+<li><b>Alphonso 例</b>：$10/週，Burger $2、Bus ticket $0.50 → 全買 burger＝5 個；全買車票＝20 張。<mark>多 1 個 burger 要放棄 4 張車票</mark>。</li>
+</ul>
+<div class="ok"><b>Budget constraint 計算</b><br>
+Budget = P<sub>1</sub>×Q<sub>1</sub> + P<sub>2</sub>×Q<sub>2</sub><br>
+$10 = $2×Q<sub>burgers</sub> + $0.50×Q<sub>bus</sub> → Q<sub>burgers</sub> = 5 − 0.25×Q<sub>bus</sub><br>
+<b>縱軸截距＝Budget / P(縱軸)＝5；橫軸截距＝Budget / P(橫軸)＝20；slope＝−P(橫軸)/P(縱軸)＝−0.25</b><br>
+Slope 永遠代表<b>橫軸商品的機會成本</b>：每買 1 張車票要放棄 1/4 個 burger。</div>
+<figure class="fig"><img src="img/c2_05.jpg" alt="Alphonso's budget constraint" loading="lazy"><figcaption>Alphonso 的 budget constraint</figcaption></figure>
+<ul>
+<li><b>Opportunity cost</b>＝value of the <b>next best alternative</b>；every choice has an opportunity cost。</li>
+<li>價格不一定反映真正機會成本，尤其涉及<b>時間</b>：上大學＝out-of-pocket cost（學費、書、食宿）＋<b>lost earnings</b>。機場安檢等待時間（約 $8 billion/年）。</li>
+<li><b>Marginal analysis</b>：比較多一點或少一點的 benefits 與 costs（“change analysis”）。</li>
+<li><b>Utility</b>：satisfaction；<b>Law of diminishing marginal utility</b>：第一片 pizza 比第六片滿足 → 解釋人們很少做 all-or-nothing 選擇。</li>
+<li>Rational consumer：只在 MU &gt; opportunity cost 時多買。</li>
+<li><b>Sunk costs</b>：已發生、無法回收 → <b>忽略</b>，看未來（Selena 看爛電影 $8 的例子）。</li>
+</ul>
+<h3>2.2 Production Possibilities Frontier (PPF)</h3>
+<ul>
+<li>PPF：在既有資源與技術下，兩種產品的<b>productively efficient</b> 組合（例：healthcare vs education）。</li>
+<li><b>Slope＝opportunity cost</b>；PPF 向下傾斜 → 要更多 education 就必須放棄 healthcare。</li>
+<li>PPF <b>向外凸（bowed outward）</b>：因 <b>law of diminishing returns</b>（＝<b>law of increasing opportunity cost</b>）——資源不是對所有產品一樣適合。靠近縱軸處平坦、靠近橫軸處陡峭。</li>
+<li>線外 unattainable；線內 wasteful（productively inefficient，如點 R）；經濟成長或技術進步 → <b>PPF 外移</b>。</li>
+<li><b>Productive efficiency</b>：PPF 上所有點（A、B、C、D、F）。<b>Allocative efficiency</b>：PPF 上社會最想要的那一點（只有一個）。</li>
+<li><b>Comparative advantage</b>：機會成本較低。U.S. PPF 較平 → wheat 機會成本較低 → U.S. 在 <b>wheat</b>、Brazil 在 <b>sugar cane</b> 有比較利益。依比較利益專業化並貿易 → 總產量增加。</li>
+</ul>
+<div class="figs">
+<figure class="fig"><img src="img/c2_12.jpg" alt="Healthcare vs education PPF" loading="lazy"><figcaption>Healthcare vs Education PPF</figcaption></figure>
+<figure class="fig"><img src="img/c2_19.jpg" alt="Productive efficiency on PPF" loading="lazy"><figcaption>Productive efficiency：B、C、D 在線上，R 在線內</figcaption></figure>
+<figure class="fig"><img src="img/c2_21.jpg" alt="Comparative advantage U.S. vs Brazil" loading="lazy"><figcaption>Comparative advantage：U.S. wheat / Brazil sugar cane</figcaption></figure>
+</div>
+<h3>2.3 Objections to the Economic Approach</h3>
+<div class="grid">
+<div class="card"><h4>Objection 1：人們不會這樣行動</h4><p>回應：籃球員不用算物理也能精準傳球；作為 <b>first approximation</b> 仍可用經濟分析（行為經濟學見 Ch6）。</p></div>
+<div class="card"><h4>Objection 2：人們不應這樣行動</h4><p>四個回應：① 經濟學不是道德教育，描述 <b>positive</b> 而非 normative ② self-interest＝personal choice & freedom ③ <b>invisible hand</b>：自利可帶來好的社會結果（Adam Smith, Wealth of Nations）④ 經濟上自利不代表生活各方面都自利（Smith《Theory of Moral Sentiments》：人也利他）</p></div>
+</div>
+<ul>
+<li><b>Positive statement</b>：describes the world <b>as it is</b>，可驗證（研究汽水對兒童認知的影響）。<b>Normative statement</b>：how the world <b>should be</b>，意見（社論主張採用某政策）。</li>
+<li>Tradeoff diagram 的三個主題：<b>scarcity, tradeoffs, economic efficiency</b>。</li>
+<li>Lionel Robbins（1932）：scarcity of means is an almost ubiquitous condition of human nature。</li>
+</ul>
+</section>
+
+<!-- ================= CH3 ================= -->
+<section id="ch3">
+<h2 class="sec">Ch3　Demand and Supply</h2>
+<p class="src">3.1 Equilibrium｜3.2 Shifts｜3.3 Four-step process｜3.4 Price ceilings & floors｜3.5 Efficiency</p>
+<h3>3.1 Demand, Supply, Equilibrium</h3>
+<ul>
+<li><b>Demand</b>：consumers <b>willing and able</b> to purchase at each price（沒能力付＝no effective demand；最高 WTP＝Marginal Benefit）。</li>
+<li><b>Law of demand</b>：P↑ → Qd↓（inverse）。<b>Law of supply</b>：P↑ → Qs↑。</li>
+<li>Demand / supply <b>schedule</b>＝表格；<b>curve</b>＝圖（quantity 在橫軸、price 在縱軸——與數學慣例相反）。</li>
+<li>Gasoline 例：Pe = <b>$1.40</b>、Qe = <b>600</b> million gallons；P = $1.80 → Qd 500、Qs 680 → surplus；P = $1.20 → Qd 700、Qs 550 → shortage。</li>
+<li>Surplus 時賣方降價、shortage 時價格上升 → 市場自動回到均衡。</li>
+</ul>
+<div class="figs">
+<figure class="fig"><img src="img/c3_06.jpg" alt="Demand curve for gasoline" loading="lazy"><figcaption>Demand curve（向下傾斜）</figcaption></figure>
+<figure class="fig"><img src="img/c3_09.jpg" alt="Supply curve for gasoline" loading="lazy"><figcaption>Supply curve（向上傾斜）</figcaption></figure>
+<figure class="fig"><img src="img/c3_11.jpg" alt="Equilibrium" loading="lazy"><figcaption>Equilibrium、excess supply、excess demand</figcaption></figure>
+</div>
+
+<h3 id="shift">3.2 Shifts in Demand and Supply</h3>
+<p><b>Ceteris paribus</b>（other things being equal）：一次只看一個因素變動。</p>
+<div class="grid">
+<div class="card"><h4>使 Demand 右移（increase）的因素</h4><ul>
+<li>Taste shift to greater popularity（雞肉 47→97 lbs、牛肉 76→59 lbs）</li>
+<li>Population likely to buy rises（老年人口比例↑ → 養老院、助聽器需求↑）</li>
+<li>Income rises（for a <b>normal good</b>）</li>
+<li>Price of <b>substitutes rises</b></li>
+<li>Price of <b>complements falls</b></li>
+<li>Future expectations encourage buying（颱風前搶購、預期漲價）</li></ul>
+<p>反方向 → demand 左移。<b>商品本身價格不在清單上！</b></p></div>
+<div class="card"><h4>使 Supply 右移（increase）的因素</h4><ul>
+<li>Favorable natural conditions（好天氣 → salmon）</li>
+<li>A fall in input prices（鋼鐵價格↓ → 汽車供給↑）</li>
+<li>Improved technology（Green Revolution）</li>
+<li>Lower product taxes / less costly regulations、<b>subsidies</b></li></ul>
+<p>反方向 → supply 左移。成本↑ → supply 曲線<b>往上（往左）</b>移。Price = cost of production + desired profit。</p></div>
+</div>
+<div class="figs">
+<figure class="fig"><img src="img/c3_15.jpg" alt="Shifting the demand curve" loading="lazy"><figcaption>Demand 右移 D0→D1、左移 D0→D2</figcaption></figure>
+<figure class="fig"><img src="img/c3_23.jpg" alt="Shifting the supply curve" loading="lazy"><figcaption>Supply 左移 S0→S1、右移 S0→S2</figcaption></figure>
+</div>
+
+<h3>3.3 Four-Step Process</h3>
+<ol><li>Draw demand and supply model <b>before</b> the change</li><li>Decide whether the change affects <b>demand or supply</b></li><li>Decide <b>right or left</b> shift, sketch new curve</li><li>Identify new equilibrium and <b>compare</b></li></ol>
+<div class="tbl"><table>
+<tr><th>例子</th><th>影響</th><th>結果</th></tr>
+<tr><td>好天氣捕鮭魚（2015）</td><td>Supply 右移</td><td>P↓（$3.25→$2.50）、Q↑（250,000→550,000）</td></tr>
+<tr><td>數位新聞興起（24%→39%）</td><td>Print news demand 左移（tastes）</td><td>P↓、Q↓</td></tr>
+<tr><td>郵局：工資↑＋改用 email</td><td>Supply 左移＋Demand 左移</td><td><b>Q 確定↓，P 不確定</b></td></tr>
+<tr><td>有機食品</td><td>Demand 右移＋Supply 右移</td><td><b>Q 確定↑</b>，P 只有在 supply 增幅較大時才下降</td></tr>
+</table></div>
+<div class="figs">
+<figure class="fig"><img src="img/c3_30.jpg" alt="Combined example postal service" loading="lazy"><figcaption>兩條線同時左移</figcaption></figure>
+<figure class="fig"><img src="img/c3_31.jpg" alt="Movements vs shifts" loading="lazy"><figcaption>Movement vs Shift：一條線移動只造成沿另一條線的 movement</figcaption></figure>
+</div>
+
+<h3 id="control">3.4 Price Ceilings and Price Floors（price controls）</h3>
+<div class="tbl"><table>
+<tr><th></th><th>Price ceiling</th><th>Price floor</th></tr>
+<tr><td>定義</td><td>legal <b>maximum</b> price</td><td>legal <b>minimum</b> price（“price supports”）</td></tr>
+<tr><td>有效條件</td><td>設在均衡價格<b>以下</b></td><td>設在均衡價格<b>以上</b></td></tr>
+<tr><td>結果</td><td><b>Shortage</b>（excess demand）；品質下降、黑市、房東減少維修</td><td><b>Surplus</b>（excess supply）；政府收購過剩</td></tr>
+<tr><td>例子</td><td><b>Rent control</b>（$500 上限：Qs 15,000、Qd 19,000 → 短缺 4,000；比市場價 $600 時的 17,000 戶還少）、信用卡利率上限、usury laws</td><td><b>Minimum wage</b>（2022 U.S. 聯邦 $7.25）、<b>EU 小麥保價</b>（CAP 約 58 billion euros/年、約 EU 預算 36%）、living wage</td></tr>
+<tr><td>Surplus 移轉</td><td>PS → CS（消費者支持）</td><td>CS → PS（生產者支持）</td></tr>
+</table></div>
+<div class="figs">
+<figure class="fig"><img src="img/c3_33.jpg" alt="Rent control price ceiling" loading="lazy"><figcaption>Price ceiling：Rent control</figcaption></figure>
+<figure class="fig"><img src="img/c3_34.jpg" alt="European wheat price floor" loading="lazy"><figcaption>Price floor：European wheat</figcaption></figure>
+</div>
+
+<h3 id="surplus">3.5 Demand, Supply, and Efficiency</h3>
+<ul>
+<li><b>Consumer surplus</b>：willing to pay − actually paid；<b>需求線以下、市場價格以上</b>的面積。</li>
+<li><b>Producer surplus</b>：price received − price willing to accept；<b>市場價格以下、供給線以上</b>的面積。</li>
+<li><b>Social / economic / total surplus</b> = CS + PS；<b>在均衡時最大</b>（economic efficiency）。</li>
+<li><b>Deadweight loss</b>：市場生產無效率數量時 social surplus 的損失。</li>
+<li>Tablet 例：Pe $80、Qe 28 million；J：$90 時仍願買 20 million；K：$45 時仍願賣 14 million。</li>
+<li>Price ceiling（藥品 $600→$400，Q 20,000→15,000）：CS 由 T+U 變 T+V，PS 由 V+W+X 變 X，<b>DWL = U+W</b>。</li>
+<li>Price floor（電影票 $8→$12，Q 1,800→1,400）：CS 由 G+H+J 變 G，PS 由 I+K 變 H+I，<b>DWL = J+K</b>。</li>
+<li>Alfred Marshall（1890）：問 supply 還是 demand 決定價格，就像問剪刀的上刀片還是下刀片在剪紙。</li>
+</ul>
+<div class="figs">
+<figure class="fig"><img src="img/c3_36.jpg" alt="Consumer and producer surplus" loading="lazy"><figcaption>CS（F）與 PS（G）</figcaption></figure>
+<figure class="fig"><img src="img/c3_37.jpg" alt="Efficiency and price floors and ceilings" loading="lazy"><figcaption>Price ceiling / floor 的 DWL</figcaption></figure>
+</div>
+</section>
+
+<!-- ================= CH4 ================= -->
+<section id="ch4">
+<h2 class="sec">Ch4　Labor and Financial Markets</h2>
+<h3>4.1 Labor Markets</h3>
+<ul>
+<li>Labor market：<b>households 是供給方、firms 是需求方</b>；price＝wage / salary。</li>
+<li>Nurses 例（Minneapolis）：Pe $85,000、Qe 41,000；$90,000 → Qs 45,000、Qd 40,000 → <b>surplus</b>；$75,000 → Qs 34,000、Qd 47,000 → <b>shortage</b>。</li>
+<li>Labor demand 是 <b>derived demand</b>（衍生需求，來自產品需求）。</li>
+</ul>
+<div class="grid">
+<div class="card"><h4>Labor demand shifters</h4><ul>
+<li>Demand for output ↑ → labor demand ↑</li>
+<li>Education & training ↑（productivity↑）→ ↑</li>
+<li>Technology：<b>complement</b> → ↑；<b>substitute</b> → ↓（文書處理取代打字員）</li>
+<li>Number of companies ↑ → ↑</li>
+<li>Government regulations：認證勞工需求↑、未認證↓</li>
+<li>Price & availability of other inputs</li></ul></div>
+<div class="card"><h4>Labor supply shifters</h4><ul>
+<li>Number of workers ↑ → supply ↑</li>
+<li>Required education ↑ → supply ↓</li>
+<li>Government policies（提高門檻↓、補助訓練↑）</li>
+<li>工作相對其他選擇的吸引力</li></ul></div>
+</div>
+<ul>
+<li><b>Technology & wage inequality</b>：新科技 → low-skill labor demand 左移（替代）、high-skill demand 右移（互補）→ 薪資差距擴大。</li>
+<li>Baby boomers 老化 → 護理師 demand 右移；退休潮＋學費↑ → supply 左移 → <b>薪資一定上升</b>，人數不確定。</li>
+</ul>
+<h3>Price Floors in the Labor Market</h3>
+<ul>
+<li><b>Minimum wage</b>：price floor，雇主不得付低於某時薪。U.S. 2009 年起 <b>$7.25</b>；全職一年約 $14,500，低於四口之家貧窮線（$26,500, 2021）。</li>
+<li><b>Living wage</b>：全職工作者負擔食衣住醫療所需的工資；<b>Baltimore 1994</b> 首先立法。例：均衡 $10/hr、1,200 人 → 下限 $12 → Qs 1,600、Qd 700 → <b>excess supply（失業）</b>。</li>
+<li>U.S. 約 <b>1.5%</b> 時薪工作者領最低工資；研究：最低工資 ↑10% → 非技術勞工雇用 ↓<b>1–2%</b>。</li>
+<li>若最低工資低於均衡工資＝<b>nonbinding</b>，對就業沒影響 → 解釋為何美國最低工資影響小。</li>
+<li>Walter Williams、Thomas Sowell：最低工資增加歧視、減少低技術者在職學習機會。</li>
+</ul>
+<div class="figs">
+<figure class="fig"><img src="img/c4_05.jpg" alt="Labor market for nurses" loading="lazy"><figcaption>護理師勞動市場</figcaption></figure>
+<figure class="fig"><img src="img/c4_09.jpg" alt="Technology and wages" loading="lazy"><figcaption>科技對低／高技術勞工的影響</figcaption></figure>
+<figure class="fig"><img src="img/c4_11.jpg" alt="Living wage price floor" loading="lazy"><figcaption>Living wage：$12 下限 → 勞動過剩</figcaption></figure>
+</div>
+<h3>4.2 Financial Markets</h3>
+<ul>
+<li><b>Savings＝supply</b> of financial capital；<b>Borrowing＝demand</b>；price＝<b>interest rate</b>（rate of return）。</li>
+<li>Households 與 firms 都可能在供給或需求方。</li>
+<li>Credit card 例：均衡 <b>15%</b>、$600 billion；21% → Qs $750b、Qd $480b（surplus）；13% → Qd $700b、Qs $510b（shortage）。</li>
+<li><b>Usury laws</b>＝利率上限（price ceiling）→ shortage of credit。台灣：放款 <mark>16%</mark>、信用卡 <mark>15%</mark>。</li>
+<li>Supply shifters：想改變目前消費水準、投資的風險或報酬相對改變（Social Security 可能使儲蓄 supply 左移）。Demand shifters：<b>business / consumer confidence</b>（1990s 科技熱 → 右移；2008–09 大衰退 → 左移）。</li>
+<li>美國國債不確定性 → 外資信心下降 → supply 左移 → <b>利率上升、數量下降</b>。</li>
+<li><b>Intertemporal decision making</b>：現在或未來消費（存退休金、還債、上大學）；<b>present bias</b>：高估眼前、低估未來 → 儲蓄不足。</li>
+</ul>
+<div class="figs">
+<figure class="fig"><img src="img/c4_13.jpg" alt="Credit card borrowing market" loading="lazy"><figcaption>信用卡借貸市場</figcaption></figure>
+<figure class="fig"><img src="img/c4_14.jpg" alt="Credit card interest rate ceiling" loading="lazy"><figcaption>利率上限 → shortage</figcaption></figure>
+</div>
+<h3>4.3 The Market System as an Efficient Mechanism for Information</h3>
+<ul>
+<li>價格系統有效傳遞<b>相對稀缺</b>的資訊；參與者不需要知道價格為何改變。</li>
+<li><b>Price controls 隱藏真正的稀缺資訊</b> → 資源錯置：價格不能漲 → 沒有訊號叫生產者多生產 → 資源不流向最有價值處 → 短缺卻沒有供給反應。</li>
+<li>Demand & supply 模型是本課程第二個基本圖（第一個是 budget constraint）；橫軸可以是商品數量、勞動、金融資本；縱軸是價格、工資、利率。</li>
+</ul>
+<div class="warn"><b>講義例題</b>：研究發現吃蘋果更健康，蘋果種植者會？→ <b>B. increase the quantity of apples supplied</b>（demand 右移、沿 supply 線移動；不是 supply 移動）。</div>
+</section>
+
+<!-- ================= CH5 ================= -->
+<section id="ch5">
+<h2 class="sec">Ch5　Elasticity</h2>
+<h3>5.1 Price Elasticity</h3>
+<ul>
+<li><b>Elasticity</b>：一個變數對另一變數變動的<b>反應程度</b>（網球比磚頭 elastic）。</li>
+<li>Price elasticity of demand = %ΔQd / %ΔP（取<b>絕對值</b>，因為恆為負）。Price elasticity of supply = %ΔQs / %ΔP。</li>
+</ul>
+<div class="tbl"><table>
+<tr><th>If</th><th>Then</th><th>Called</th></tr>
+<tr><td>%ΔQ &gt; %ΔP</td><td>elasticity &gt; 1</td><td><b>Elastic</b>（high responsiveness）</td></tr>
+<tr><td>%ΔQ = %ΔP</td><td>elasticity = 1</td><td><b>Unitary</b></td></tr>
+<tr><td>%ΔQ &lt; %ΔP</td><td>elasticity &lt; 1</td><td><b>Inelastic</b></td></tr>
+</table></div>
+<h3 id="midpoint">Midpoint Method（必考計算）</h3>
+<div class="ok">%Δ quantity = (Q<sub>2</sub> − Q<sub>1</sub>) / [(Q<sub>2</sub> + Q<sub>1</sub>)/2] × 100<br>
+%Δ price = (P<sub>2</sub> − P<sub>1</sub>) / [(P<sub>2</sub> + P<sub>1</sub>)/2] × 100<br>
+優點：漲價或降價算出來的 elasticity <b>相同</b>（用平均值當分母）。</div>
+<div class="tbl"><table>
+<tr><th>課本例題</th><th>計算</th><th>結果</th></tr>
+<tr><td>Demand：B($70, 2,800) → A($60, 3,000)</td><td>%ΔQ = 200/2,900 = 6.9%；%ΔP = 10/65 = 15.4%</td><td><b>0.45 → inelastic</b></td></tr>
+<tr><td>Demand：G($120, 1,800) → H($130, 1,600)</td><td>%ΔQ = 200/1,700 = 11.76%；%ΔP = 10/125 = 8%</td><td><b>1.47 → elastic</b></td></tr>
+<tr><td>Supply：$650, 10,000 → $700, 13,000</td><td>%ΔQ = 3,000/11,500 = 26.1%；%ΔP = 50/675 = 7.4%</td><td><b>3.5 → elastic</b></td></tr>
+</table></div>
+<p>同一條直線 demand 上，<b>高價處較 elastic、低價處較 inelastic</b>——elasticity ≠ slope（slope 固定為 −10/200）。</p>
+<div class="figs">
+<figure class="fig"><img src="img/c5_07.jpg" alt="Calculating price elasticity of demand" loading="lazy"><figcaption>Demand elasticity 計算（0.45）</figcaption></figure>
+<figure class="fig"><img src="img/c5_08.jpg" alt="Calculating price elasticity of supply" loading="lazy"><figcaption>Supply elasticity 計算（3.5）</figcaption></figure>
+</div>
+<h3>5.2 Polar Cases</h3>
+<div class="tbl"><table>
+<tr><th>Case</th><th>圖形</th><th>例子（高度接近）</th></tr>
+<tr><td>Infinite / perfect elasticity</td><td><b>Horizontal</b></td><td>Supply：pizza、bread、books、pencils；Demand：Caribbean cruises、sports vehicles（奢侈品、佔收入比例大、替代品多）</td></tr>
+<tr><td>Zero elasticity / perfect inelasticity</td><td><b>Vertical</b></td><td>Supply：鑽戒、Central Park 旁公寓；Demand：救命藥、gasoline（必需品、無近似替代品）</td></tr>
+<tr><td>Constant unitary elasticity</td><td>Demand：<b>曲線</b>（左陡右平）；Supply：<b>過原點直線</b></td><td>每段 %ΔP = %ΔQ（66.7%）</td></tr>
+</table></div>
+<div class="figs">
+<figure class="fig"><img src="img/c5_09.jpg" alt="Infinite elasticity" loading="lazy"><figcaption>Perfectly elastic：水平</figcaption></figure>
+<figure class="fig"><img src="img/c5_10.jpg" alt="Zero elasticity" loading="lazy"><figcaption>Perfectly inelastic：垂直</figcaption></figure>
+<figure class="fig"><img src="img/c5_11.jpg" alt="Constant unitary elasticity demand" loading="lazy"><figcaption>Constant unitary demand：曲線</figcaption></figure>
+<figure class="fig"><img src="img/c5_12.jpg" alt="Constant unitary elasticity supply" loading="lazy"><figcaption>Constant unitary supply：過原點直線</figcaption></figure>
+</div>
+<h3>5.3 Elasticity and Pricing</h3>
+<div class="tbl"><table>
+<tr><th>Demand</th><th>P↑ 時</th><th>Total revenue（P×Q）</th></tr>
+<tr><td>Elastic</td><td>Q 下降比例更大</td><td><b>TR 下降</b> → 應降價</td></tr>
+<tr><td>Unitary</td><td>Q 下降比例相同</td><td>TR 不變</td></tr>
+<tr><td>Inelastic</td><td>Q 下降比例較小</td><td><b>TR 上升</b> → 應漲價</td></tr>
+</table></div>
+<details><summary>Table 5.2 常見商品 demand elasticity（由小到大）</summary>
+<p>Housing 0.12、Transatlantic economy 0.12、Rail rush hour 0.15、Electricity 0.20、Taxi 0.22、Gasoline 0.35、First class 0.40、Wine 0.55、Beef 0.59、Business class 0.62、Appliances 0.63、Chicken 0.64、Cable rural 0.69、Soft drinks 0.70、Beer 0.80、New vehicle 0.87、Rail off-peak <b>1.00</b>、Computer 1.44、Cable urban 1.51、Cable premium 1.77、<b>Restaurant meals 2.27</b>。必需品 inelastic，非必需品 elastic。Coffee ≈ 0.3、Cigarettes（成人）≈ 0.3；青少年吸菸較 elastic。</p></details>
+<ul>
+<li><b>成本下降（技術進步，supply 右移）</b>：demand inelastic → 價格<b>大幅</b>下降（消費者受益較多，如 aspirin、農產品）；demand elastic → 價格只小幅下降、數量大增。</li>
+<li><b>成本上升（課稅，supply 左移）</b>：demand inelastic → 成本<b>大多轉嫁</b>給消費者（香菸），數量變化小；demand elastic → 主要是數量下降。</li>
+<li>農產品 demand inelastic → 豐收反而總收入下降；歉收總收入上升。咖啡價格大幅波動＝inelastic demand＋supply shifts（巴西霜害、越南加入）。</li>
+</ul>
+<h3 id="tax">Tax Incidence</h3>
+<div class="ok"><b>稅負落在比較 inelastic 的一方。</b><br>
+Demand 比 supply 更 inelastic → <b>consumers</b> 負擔大部分（香菸）。<br>
+Supply 比 demand 更 inelastic → <b>sellers</b> 負擔大部分（海灘旅館）。<br>
+Excise tax 在 Pc（消費者付）與 Pp（生產者收）間形成 <b>wedge</b>；consumer incidence = Pc − Pe；producer incidence = Pe − Pp。<br>
+<b>Demand 與 supply 越 elastic → tax revenue 越低。</b></div>
+<div class="figs">
+<figure class="fig"><img src="img/c5_14.jpg" alt="Passing along cost savings" loading="lazy"><figcaption>成本下降：inelastic vs elastic demand</figcaption></figure>
+<figure class="fig"><img src="img/c5_15.jpg" alt="Passing along higher costs" loading="lazy"><figcaption>成本上升（課稅）的轉嫁</figcaption></figure>
+<figure class="fig"><img src="img/c5_17.jpg" alt="Elasticity and tax incidence" loading="lazy"><figcaption>Tax incidence</figcaption></figure>
+</div>
+<h3>Long Run vs Short Run</h3>
+<ul>
+<li>Elasticity <b>短期較小、長期較大</b>（長期可換省油車、搬家、裝隔熱）。</li>
+<li>短期：<b>prices bounce more than quantities</b>；長期：<b>quantities move more than prices</b>。</li>
+<li>1973 OPEC 石油禁運：短期 inelastic → 油價 $12 → $25、數量 17 → 16 million barrels/day；若 elastic → 只到 $14、數量降到 13。1983 年用油量 15.3 million，低於 1973。</li>
+</ul>
+<figure class="fig"><img src="img/c5_19.jpg" alt="Crude oil demand responsiveness" loading="lazy"><figcaption>原油：inelastic vs elastic demand 對 supply shock 的反應</figcaption></figure>
+<h3>5.4 Other Elasticities</h3>
+<div class="tbl"><table>
+<tr><th>Elasticity</th><th>公式</th><th>重點</th></tr>
+<tr><td>Income elasticity of demand</td><td>%ΔQd / %ΔIncome</td><td>Normal &gt; 0；<b>Inferior &lt; 0</b></td></tr>
+<tr><td>Cross-price elasticity</td><td>%ΔQd of A / %ΔP of B</td><td><b>Substitutes &gt; 0</b>（coffee & tea）；<b>Complements &lt; 0</b>（coffee & sugar）</td></tr>
+<tr><td>Wage elasticity of labor supply</td><td>%Δ labor supplied (hours) / %Δ wage</td><td>Teenagers 較 elastic；30–40 歲成人較 inelastic</td></tr>
+<tr><td>Wage elasticity of labor demand</td><td>%Δ labor demanded / %Δ wage</td><td></td></tr>
+<tr><td>Elasticity of savings</td><td>%Δ savings / %Δ interest rate</td><td>約 <b>0–0.4</b>（inelastic）→ 稅賦優惠提高儲蓄的效果有限</td></tr>
+<tr><td>Interest rate elasticity of borrowing</td><td>%Δ borrowing / %Δ interest rate</td><td>moderately elastic to elastic</td></tr>
+</table></div>
+<div class="card"><h4>Netflix 個案（2011 漲價約 60%：$9.99 → $15.98）</h4>
+<p>原 24.6 million 訂戶，<b>81 萬</b>人退訂（公司預估約 60 萬）；2013 年 6 月 36 million，每季平均成長約 1.6 million（低於之前的 2 million）。失誤：<b>misjudged elasticity of demand</b>（近似替代品增加：Vudu、Amazon Prime、Hulu、Redbox）＋誤判消費者偏好（很多人仍偏好實體 DVD）。</p></div>
+</section>
+
+<!-- ================= CH6 ================= -->
+<section id="ch6">
+<h2 class="sec">Ch6　Consumer Choices</h2>
+<h3>6.1 Consumption Choices</h3>
+<ul>
+<li>假設人們追求最高 <b>utility</b>；個人是自己 utility 的唯一裁判；<b>utils 不能跨人比較</b>。</li>
+<li><b>Total utility</b>（TU）；<b>Marginal utility</b> MU = ΔTU / ΔQ；<b>diminishing marginal utility</b>（是 diminishing returns 的特例）。TU＝各 MU 加總。</li>
+<li><b>José 例</b>：收入 $56、T-shirt $14、movie $7 → 縱軸截距 8 movies、橫軸截距 4 T-shirts、slope −2。</li>
+</ul>
+<div class="tbl"><table>
+<tr><th>Point</th><th>T-shirts</th><th>Movies</th><th>Total utility</th></tr>
+<tr><td>P</td><td>4</td><td>0</td><td>81</td></tr>
+<tr><td>Q</td><td>3</td><td>2</td><td>63 + 31 = 94</td></tr>
+<tr><td>R</td><td>2</td><td>4</td><td>43 + 58 = 101</td></tr>
+<tr><td><b>S</b></td><td><b>1</b></td><td><b>6</b></td><td><b>22 + 81 = 103（最大）</b></td></tr>
+<tr><td>T</td><td>0</td><td>8</td><td>100</td></tr>
+</table></div>
+<p>三種找最佳點的方法：① 算每點 TU 取最大 ② 從任一點出發比較邊際得失（P→Q 淨 +13、Q→R +7、R→S +2、S→T −3）③ <b>MU per dollar 規則</b>。</p>
+<div class="ok"><b>Utility-maximizing rule（consumer equilibrium）</b><br>
+MU<sub>1</sub>/P<sub>1</sub> = MU<sub>2</sub>/P<sub>2</sub>　等價於　P<sub>1</sub>/P<sub>2</sub> = MU<sub>1</sub>/MU<sub>2</sub><br>
+José 在 S：第 1 件 T-shirt MU 22/$14 = 第 6 部電影 MU 11/$7 ≈ 1.57。永遠先買 <b>MU/P 最高</b>的商品，直到預算花完。</div>
+<div class="figs">
+<figure class="fig"><img src="img/c6_07.jpg" alt="Jose budget constraint" loading="lazy"><figcaption>José：movies vs T-shirts</figcaption></figure>
+<figure class="fig"><img src="img/c6_08.jpg" alt="Rule for maximizing utility" loading="lazy"><figcaption>MU per dollar 規則</figcaption></figure>
+</div>
+<h3>6.2 Changes in Income and Prices</h3>
+<ul>
+<li><b>Income↑ → budget constraint 平行外移</b>。Kimberly（concert $50、overnight $200、$1,000 → $2,000）：兩者都是 normal → 選 N（兩者都多）；overnight 是 inferior → P；concert 是 inferior → Q。</li>
+<li><b>Price↑ → budget constraint 向內旋轉（rotate）</b>，以另一軸為軸心。Sergei（bats vs cameras）：H（bats↓、cameras↑）、J（兩者都↓）、K（bats 不變、cameras↓）；L（bats 漲價反而買更多）理論可能但不太可能。</li>
+<li>價格上升時少買的兩個原因：<b>substitution effect</b>（轉向相對便宜的）＋<b>income effect</b>（購買力下降）——<b>兩者永遠同時發生</b>。</li>
+<li><b>Demand curve 的基礎</b>：價格變動 → budget constraint 旋轉 → 最佳選擇改變 → Qd 改變（housing 例：P0→P3、M0→M3、Q0→Q3）。</li>
+<li>一個商品漲價也會影響其他商品的購買（暖氣費上漲 → 減少外食、旅遊；酒稅 → 少買下酒菜）。</li>
+<li>英國 child allowance 改發給母親 → 家庭多花在餐廳、托育、女裝，少花在菸酒，兒童健康改善 → <b>誰掌握收入也重要</b>。</li>
+</ul>
+<div class="figs">
+<figure class="fig"><img src="img/c6_12.jpg" alt="Income increase and choices" loading="lazy"><figcaption>收入增加：N（normal）、P、Q（inferior）</figcaption></figure>
+<figure class="fig"><img src="img/c6_14.jpg" alt="Price increase and choices" loading="lazy"><figcaption>價格上升：H、J、K、L</figcaption></figure>
+<figure class="fig"><img src="img/c6_17.jpg" alt="Foundations of demand curve housing" loading="lazy"><figcaption>由 budget constraint 推導 demand curve</figcaption></figure>
+</div>
+<h3>6.3 Behavioral Economics</h3>
+<ul>
+<li>傳統模型假設 <b>rationality</b>（完整資訊、一致決策）與<b>完全自制力</b>。</li>
+<li><b>Behavioral economics</b>：整合<b>心理學</b>，考慮 state of mind；同樣金額在不同情境意義不同。</li>
+<li><b>Loss aversion</b>：損失 $1 的痛苦約為獲得 $1 的 <mark>2.25 倍</mark>（<b>Kahneman & Tversky, 1979, Econometrica</b>）。</li>
+<li>自制：買單包香菸而非整條、冰箱上鎖、<b>多預扣稅</b>來強迫儲蓄。</li>
+<li><b>Nudges</b>：退休金<b>自動加入、可選擇退出（opt-out）</b>；約 20% 新員工因拖延不加入。</li>
+<li><b>Mental accounting</b>：把錢放進不同心理帳戶（撿到的 $25 vs 工作賺的 $25）；傳統認為錢是 <b>fungible</b>。例：有 $1,000 卡債（15%）同時有 $2,000 存款（2%）→ 每年虧 $110。</li>
+<li>Great Recession 期間全球支出增加的是 <b>higher education</b>（失業時上學的機會成本低）。</li>
+</ul>
+</section>
+
+<!-- ================= APPENDIX B ================= -->
+<section id="appb">
+<h2 class="sec">Appendix B　Indifference Curves</h2>
+<ul>
+<li><b>Indifference curve</b>：提供<b>相同 utility</b> 的兩商品組合；不需要用數字衡量 utility。</li>
+<li>形狀：① <b>downward sloping</b>（少一種就要多另一種才能維持 utility）② <b>convex to the origin</b>（左陡右平）——因 diminishing marginal utility。</li>
+<li>斜率＝<b>marginal rate of substitution（MRS）</b>：維持 utility 不變下願意交換的比率。Lilly：A→B 少 36 個甜甜圈換 1 本書；C→D 只少 5 個。</li>
+<li><b>越高（越右上）的 indifference curve utility 越高</b>；有無限多條；每個人形狀不同。</li>
+<li><b>最佳選擇＝budget line 與最高可達 indifference curve 的切點（tangency）</b>。較高的曲線買不起；較低的曲線會與 budget line 交兩點（非最佳）；線內的點是浪費。</li>
+<li>Income↑ → budget line 外移 → 切到更高的曲線；每人反應不同（Manuel 多買 movies、Natasha 多買 yogurt）。</li>
+<li>價格變動：<b>substitution effect</b>（沿原曲線、依新相對價格：A→C）＋ <b>income effect</b>（購買力改變、相對價格不變：C→B）。Ogden：haircut $20→$30，兩效果都使 haircut↓；pizza 兩效果抵銷，數量不變。</li>
+<li><b>Labor–leisure</b>：工資↑ → substitution effect：少休閒、多工作；income effect：休閒與收入都多（normal goods）。Petunia：$12→$20，工時 50→40。</li>
+<li><b>Intertemporal</b>：利率↑ → substitution effect：多存（未來消費變便宜）；income effect：現在與未來消費都多。</li>
+</ul>
+<figure class="fig"><img src="img/c6_09.jpg" alt="Indifference curves and budget constraint prep question" loading="lazy"><figcaption>講義 prep 題：indifference curves I1–I3 與 budget constraint BC（最佳點在 BC 與 I2 的切點）</figcaption></figure>
+</section>
+
+<!-- ================= ESSAY ================= -->
+<section id="essay">
+<h2 class="sec">✍ 申論題準備（20%，可用中文）</h2>
+<div class="tip">以下是依課本觀念整理的<b>答題架構與素材</b>，不是標準答案。照老師要求分段：①觀念與圖形 → ②正反／長短期／勞工 vs 廠商 → ③橫向／縱向比較 → ④自己的結論與理由。最好在答案中<b>畫一張 demand-supply 圖</b>。</div>
+
+<h3 id="essay-mw">題目一：最低工資（Minimum Wage）</h3>
+<div class="card">
+<h4>① 核心觀念與圖（Ch3、Ch4、Ch5）</h4>
+<ul>
+<li>Minimum wage 是勞動市場的 <b>price floor</b>：只有設在<b>均衡工資以上</b>才 binding。</li>
+<li>Binding 時：Qs of labor ↑（更多人想工作）、Qd of labor ↓（雇主少雇）→ <b>excess supply of labor＝unemployment</b>；產生 <b>deadweight loss</b>，並把部分 surplus 從雇主（demand side）移轉給仍有工作的勞工。</li>
+<li>影響大小取決於 <b>wage elasticity of labor demand</b>：低技術勞動需求越 elastic，失業越多。研究：最低工資 ↑10% → 非技術雇用 ↓<b>1–2%</b>。</li>
+<li>若設在均衡以下＝<b>nonbinding</b>，幾乎沒影響（美國約 1.5% 時薪工作者領最低工資）。</li>
+<li>圖：living wage $10 → $12，Qs 1,600、Qd 700（課本 Figure 4.4）。</li>
+</ul>
+</div>
+<div class="grid">
+<div class="card"><h4>② 正面（支持）</h4><ul>
+<li>提高低薪者收入、保障基本生活（living wage 理念）；縮小貧富差距。</li>
+<li>98% 的人加薪 10%、2% 失業 → 整體勞工所得可能仍增加；兼職者時數少 2% 但時薪多 10% → 收入仍上升。</li>
+<li>工資↑ → 消費↑（總體需求）；降低流動率、提升員工效率與士氣。</li>
+<li>減少政府社會福利支出。</li></ul></div>
+<div class="card"><h4>② 反面（反對）</h4><ul>
+<li>低技術、青年、無經驗者最先失業（Williams、Sowell：增加就業障礙、失去在職學習機會）。</li>
+<li>雇主減少工時、改兼職、以<b>科技／自動化（technology as substitute）</b>取代人力。</li>
+<li>成本上升 → supply 左移 → <b>物價上漲</b>；demand inelastic 的產業轉嫁給消費者。</li>
+<li>中小企業負擔大；price control 扭曲價格資訊（Ch4.3）。</li></ul></div>
+<div class="card"><h4>② 長期 vs 短期</h4><ul>
+<li>短期：labor demand 較 inelastic，雇主來不及調整 → 失業影響較小、勞工所得↑。</li>
+<li>長期：elasticity 變大 → 自動化、外移、減少雇用，失業效果放大（Ch5：長期較 elastic）。</li></ul></div>
+<div class="card"><h4>② 勞工 vs 廠商 vs 消費者 vs 政府</h4><ul>
+<li>勞工：有工作者受益、失業者受害。</li>
+<li>廠商：成本↑、利潤↓，視產品 demand elasticity 決定能否轉嫁。</li>
+<li>消費者：可能面對較高物價。</li>
+<li>政府：稅收、社福支出與政治考量。</li></ul></div>
+</div>
+<div class="card"><h4>③ 比較（橫向／縱向）</h4><ul>
+<li>橫向：美國聯邦 $7.25（2009 起未調）、各州與城市（Baltimore 1994 首創 living wage）自訂更高；台灣每年由審議會調整（月薪與時薪）。</li>
+<li>縱向：台灣近年逐年調漲最低工資，可討論調幅與物價、經濟成長的關係。</li>
+<li>替代政策：補貼低薪勞工（如所得稅抵減）、職業訓練（提升技能 → labor demand 右移），可能比 price floor 扭曲較小。</li></ul></div>
+<div class="ok"><b>④ 結論範例</b>：最低工資應「溫和、可預期地」調整，設在接近市場均衡工資附近，搭配職業訓練與對中小企業的配套，兼顧保障與就業。理由：根據彈性分析，小幅、binding 程度低的調整失業效果小；大幅調升在長期會因 demand 變 elastic 而造成較大失業。</div>
+<p class="src">英文關鍵句：A minimum wage is a <b>price floor</b>. If it is set above the equilibrium wage, the quantity of labor supplied exceeds the quantity demanded, causing <b>unemployment (excess supply of labor)</b> and <b>deadweight loss</b>. The size of the effect depends on the <b>elasticity of labor demand</b>.</p>
+
+<h3 id="essay-birth">題目二：少子化（Low Birth Rate）</h3>
+<div class="card">
+<h4>① 可用的課本觀念</h4>
+<ul>
+<li><b>Opportunity cost（Ch2）</b>：養育子女的機會成本＝教育、托育費用＋<b>父母（尤其母親）放棄的工作收入與升遷</b>；女性教育程度與薪資提高 → 生育的機會成本上升。</li>
+<li><b>Budget constraint（Ch2、Ch6）</b>：高房價、低薪 → 年輕人 opportunity set 縮小，生小孩不在可負擔範圍。</li>
+<li><b>Intertemporal choice（Ch4）</b>：生育是長期投資；對未來經濟不確定、present bias → 延後或不生。</li>
+<li><b>Demand shifters：changes in composition of population（Ch3）</b>：少子＋高齡 → 尿布、奶粉、學校、補習班 demand <b>左移</b>；長照、醫療、養老院、助聽器 demand <b>右移</b>（課本美國老年人口 9.8%→20% 例）。大學招生不足、學校退場。</li>
+<li><b>Labor market（Ch4）</b>：勞動人口減少 → labor supply <b>左移</b> → 工資↑但<b>缺工</b>；因應：開放外籍勞工（supply 右移）、延後退休、提高女性勞參、<b>AI 與機器人</b>（technology as substitute）。</li>
+<li><b>PPF（Ch2）</b>：勞動力是生產資源，長期勞動減少 → PPF 外移變慢甚至內縮；需靠技術進步推動。</li>
+<li><b>Fiscal policy（Ch1）</b>：稅基縮小、退休金與健保負擔加重（扶養比上升）；政府以生育補助、托育公共化、育嬰假、住宅補貼介入。</li>
+<li><b>Housing market（Ch3）</b>：長期住宅 demand 可能下降。</li>
+</ul></div>
+<div class="grid">
+<div class="card"><h4>② 負面影響</h4><ul><li>勞動力不足、經濟成長放緩</li><li>財政與年金壓力（工作人口養更多老人）</li><li>教育產業萎縮、學校退場</li><li>內需市場縮小</li></ul></div>
+<div class="card"><h4>② 可能的正面／轉機</h4><ul><li>每個孩子分到的教育資源較多（人力資本提高）</li><li>工資上升、勞工議價力提高</li><li>推動自動化、提高生產力</li><li>銀髮產業商機（demand 右移的市場）</li></ul></div>
+<div class="card"><h4>② 短期 vs 長期</h4><ul><li>短期：教育、嬰幼兒產品市場先受衝擊</li><li>長期：勞動力、稅收、年金、PPF 成長全面受影響；政策效果也要長期才看得到</li></ul></div>
+<div class="card"><h4>② 政府 vs 企業 vs 家庭</h4><ul><li>政府：補助、托育、育嬰假、移民政策</li><li>企業：彈性工時、友善職場、自動化、引進外勞</li><li>家庭：機會成本與預算考量</li></ul></div>
+</div>
+<div class="card"><h4>③ 比較</h4><ul>
+<li>橫向：台灣生育率為全球最低之一；日本、南韓同樣面臨；法國、北歐以完善托育與家庭補助維持較高生育率。</li>
+<li>縱向：台灣生育率數十年來持續下降，現金補助對生育率的提升效果有限 → 可能需要降低<b>機會成本</b>（托育、職場、住宅），而不只是給錢。</li></ul></div>
+<div class="ok"><b>④ 結論範例</b>：少子化的根本原因是生養子女的<b>機會成本與預算限制</b>過高，單純現金補助只是小幅放寬 budget constraint；應從降低機會成本（平價托育、育嬰假、性別平等職場、住宅政策）著手，同時以自動化、延後退休、移民政策因應勞動 supply 減少。</div>
+<p class="src">英文關鍵句：A low birth rate <b>shifts labor supply to the left</b>, raising wages but causing labor shortages. It also changes the <b>composition of the population</b>, shifting demand for childcare and education left and demand for elderly care right. The <b>opportunity cost</b> of raising children (forgone earnings) is a key reason for the decline.</p>
+</section>
+
+<!-- ================= CALC ================= -->
+<section id="calc">
+<h2 class="sec">🧮 計算題練習（課本 self-check／problems）</h2>
+<details><summary>1. Jade 每週 $24，magazine $4、pie $12。最多買幾本雜誌？幾個派？以 pie 為橫軸的 slope？買一個派的機會成本？</summary>雜誌 24/4 = <b>6</b>；派 24/12 = <b>2</b>；slope = −P(pie)/P(magazine) = −12/4 = <b>−3</b>；一個派的機會成本＝<b>3 本雜誌</b>。</details>
+<details><summary>2. Alphonso 車票從 $0.50 漲到 $1（burger $2、預算 $10），車票的機會成本變多少？</summary>全買車票只能買 10 張；1 張車票 = 1/2 個 burger（原本 1/4）。<b>機會成本上升</b>。</details>
+<details><summary>3. 若車票 $0.50→$1、burger $2→$4，且預算 $10→$20，budget constraint 如何變？</summary>三個變化都加倍 → <b>相對價格不變、實質購買力不變 → budget constraint 完全不變</b>（截距仍為 5 burgers、20 tickets）。</details>
+<details><summary>4. 汽油 $1.60 時（均衡 $1.40、600），Qd 與 Qs？短缺或過剩？</summary>Qd = 550、Qs = 640 → <b>surplus 90</b> million gallons。</details>
+<details><summary>5. 價格從 $10 漲到 $12，Qd 從 100 降到 80，用 midpoint method 算 elasticity。</summary>%ΔQ = −20/90 = −22.2%；%ΔP = 2/11 = 18.2% → |−22.2/18.2| = <b>1.22 → elastic</b>（漲價使 TR 下降：1,000 → 960）。</details>
+<details><summary>6. 價格 $4 → $6，Qs 從 200 → 220，supply elasticity？</summary>%ΔQ = 20/210 = 9.5%；%ΔP = 2/5 = 40% → <b>0.24 → inelastic</b>。</details>
+<details><summary>7. 所得增加 10%，某商品需求量減少 5%，income elasticity？這是什麼商品？</summary>−5%/10% = <b>−0.5 → inferior good</b>。</details>
+<details><summary>8. B 商品漲價 10%，A 商品需求量增加 4%，cross-price elasticity？關係？</summary>4%/10% = <b>+0.4 → substitutes</b>（若為負則是 complements）。</details>
+<details><summary>9. Good 1 價格 $4、MU 20；Good 2 價格 $2、MU 6。應該怎麼調整？</summary>MU₁/P₁ = 5 &gt; MU₂/P₂ = 3 → <b>多買 Good 1、少買 Good 2</b>，直到兩者相等。</details>
+<details><summary>10. 一包香菸 demand elasticity 0.3、supply 較 elastic，課稅誰負擔較多？</summary><b>消費者</b>（稅負落在較 inelastic 的一方）；而且稅收高、吸菸量下降有限。</details>
+</section>
+
+<!-- ================= MCQ ================= -->
+<section id="mcq">
+<h2 class="sec">✎ 英文選擇題練習（自編，依 test bank 常見題型）</h2>
+<div class="warn">這些是我依課本內容自編的練習題，<b>不是官方 test bank</b>。真正的考題出自 Moodle 的 prep、homework、quiz，請務必再做一遍。</div>
+<details><summary>1. Scarcity means that: (A) prices are high (B) human wants exceed available resources (C) resources are unlimited (D) only poor people face choices</summary><b>B</b></details>
+<details><summary>2. Which is a macroeconomic issue? (A) a firm's hiring decision (B) a household's budget (C) the national unemployment rate (D) the price of apples at a store</summary><b>C</b></details>
+<details><summary>3. Fiscal policy involves: (A) interest rates (B) government spending and taxes (C) the money supply (D) bank credit</summary><b>B</b>（Monetary policy＝interest rates／credit，由 central bank）</details>
+<details><summary>4. An economy in which the government owns resources and makes economic decisions is a: (A) traditional economy (B) market economy (C) command economy (D) mixed economy</summary><b>C</b></details>
+<details><summary>5. Economies of scale means: (A) average cost falls as output increases (B) total cost falls as output increases (C) prices rise with output (D) firms get smaller</summary><b>A</b></details>
+<details><summary>6. The opportunity cost of attending college includes: (A) only tuition (B) tuition and forgone earnings (C) only books (D) nothing if you get a scholarship</summary><b>B</b></details>
+<details><summary>7. Sunk costs should: (A) determine future decisions (B) be ignored in current decisions (C) be recovered first (D) be added to marginal cost</summary><b>B</b></details>
+<details><summary>8. The PPF is bowed outward because of: (A) the law of demand (B) the law of diminishing returns (C) constant opportunity cost (D) fixed relative prices</summary><b>B</b></details>
+<details><summary>9. A point inside the PPF is: (A) unattainable (B) productively efficient (C) productively inefficient (D) allocatively efficient</summary><b>C</b></details>
+<details><summary>10. A country has a comparative advantage when it: (A) produces more of a good (B) has lower opportunity cost of producing a good (C) has more workers (D) has higher prices</summary><b>B</b></details>
+<details><summary>11. “The government should raise the minimum wage” is a: (A) positive statement (B) normative statement (C) fact (D) law of economics</summary><b>B</b></details>
+<details><summary>12. The slope of a budget constraint is determined by: (A) income (B) relative prices of the two goods (C) utility (D) the number of goods</summary><b>B</b></details>
+<details><summary>13. A change in the price of a good causes: (A) a shift in demand (B) a movement along the demand curve (C) a shift in supply (D) both curves to shift</summary><b>B</b></details>
+<details><summary>14. If income rises and demand for a good falls, the good is: (A) normal (B) inferior (C) a complement (D) a substitute</summary><b>B</b></details>
+<details><summary>15. If the price of coffee rises, the demand for tea (a substitute) will: (A) shift left (B) shift right (C) not change (D) become vertical</summary><b>B</b></details>
+<details><summary>16. If the price of golf clubs rises, the demand for golf balls will: (A) shift right (B) shift left (C) not change (D) movement along</summary><b>B</b>（complements）</details>
+<details><summary>17. Which shifts the supply curve to the right? (A) higher input prices (B) improved technology (C) a new tax (D) bad weather</summary><b>B</b></details>
+<details><summary>18. At a price above equilibrium there is: (A) a shortage (B) excess demand (C) a surplus (D) equilibrium</summary><b>C</b></details>
+<details><summary>19. If both demand and supply decrease, equilibrium quantity will: (A) rise (B) fall (C) be unchanged (D) be indeterminate</summary><b>B</b>（價格不確定）</details>
+<details><summary>20. A binding price ceiling causes: (A) surplus (B) shortage (C) higher prices (D) no effect</summary><b>B</b></details>
+<details><summary>21. A price floor set below the equilibrium price will: (A) cause a surplus (B) cause a shortage (C) have no effect (D) raise the price</summary><b>C</b>（nonbinding）</details>
+<details><summary>22. Consumer surplus is the area: (A) below the supply curve and above price (B) above the demand curve (C) below the demand curve and above the market price (D) between the two curves to the right of equilibrium</summary><b>C</b></details>
+<details><summary>23. Deadweight loss is: (A) the loss in social surplus from producing an inefficient quantity (B) tax revenue (C) producer surplus (D) consumer surplus transferred to producers</summary><b>A</b></details>
+<details><summary>24. In the labor market, the demand side is: (A) households (B) workers (C) firms/employers (D) unions</summary><b>C</b></details>
+<details><summary>25. Labor demand is called a derived demand because it: (A) comes from the demand for the output labor produces (B) is set by government (C) depends on wages only (D) is perfectly elastic</summary><b>A</b></details>
+<details><summary>26. New technology that substitutes for low-skill workers will: (A) shift low-skill labor demand right (B) shift low-skill labor demand left (C) shift low-skill labor supply right (D) have no effect</summary><b>B</b></details>
+<details><summary>27. In the financial market, the “price” is: (A) the wage (B) the interest rate (C) the stock price (D) inflation</summary><b>B</b></details>
+<details><summary>28. Usury laws are an example of: (A) price floor (B) price ceiling (C) subsidy (D) tax</summary><b>B</b></details>
+<details><summary>29. If the price elasticity of demand is 0.45, demand is: (A) elastic (B) inelastic (C) unitary (D) perfectly elastic</summary><b>B</b></details>
+<details><summary>30. A perfectly elastic demand curve is: (A) vertical (B) horizontal (C) downward-sloping straight line (D) curved</summary><b>B</b></details>
+<details><summary>31. If demand is inelastic, a price increase will: (A) decrease total revenue (B) increase total revenue (C) not change total revenue (D) reduce quantity to zero</summary><b>B</b></details>
+<details><summary>32. A tax is borne mostly by consumers when: (A) demand is more elastic than supply (B) demand is more inelastic than supply (C) supply is perfectly inelastic (D) both are perfectly elastic</summary><b>B</b></details>
+<details><summary>33. Elasticities are usually: (A) larger in the short run (B) larger in the long run (C) the same in both (D) zero in the long run</summary><b>B</b></details>
+<details><summary>34. The cross-price elasticity of complements is: (A) positive (B) negative (C) zero (D) infinite</summary><b>B</b></details>
+<details><summary>35. A constant unitary elasticity supply curve is: (A) horizontal (B) vertical (C) a straight line through the origin (D) a curved line</summary><b>C</b></details>
+<details><summary>36. The utility-maximizing condition is: (A) MU₁ = MU₂ (B) MU₁/P₁ = MU₂/P₂ (C) P₁ = P₂ (D) TU₁ = TU₂</summary><b>B</b></details>
+<details><summary>37. When the price of a good rises, the budget constraint: (A) shifts out in parallel (B) rotates inward (C) shifts in parallel inward (D) does not change</summary><b>B</b>（收入改變才是平行移動）</details>
+<details><summary>38. The income effect of a price increase refers to: (A) an increase in actual income (B) the reduced buying power of income (C) substitution toward cheaper goods (D) higher taxes</summary><b>B</b></details>
+<details><summary>39. People feel a $1 loss more than a $1 gain. This is: (A) mental accounting (B) loss aversion (C) fungibility (D) present bias</summary><b>B</b></details>
+<details><summary>40. The utility-maximizing point with indifference curves is where: (A) the budget line crosses the lowest curve (B) the budget line is tangent to the highest attainable indifference curve (C) the indifference curves cross (D) at the origin</summary><b>B</b></details>
+<details><summary>41. Indifference curves are convex to the origin because of: (A) the law of supply (B) diminishing marginal utility (C) constant prices (D) increasing returns</summary><b>B</b></details>
+<details><summary>42. Apple growers react to research showing apples are healthier by: (A) increasing supply (B) increasing quantity supplied (C) decreasing supply (D) decreasing quantity supplied</summary><b>B</b>（講義例題）</details>
+</section>
+
+<!-- ================= KEY TERMS ================= -->
+<section id="terms">
+<h2 class="sec">📖 Key Terms 全表（Moodle 雙語版，共 106 個）</h2>
+<p>來自老師在 Moodle 公布的 Chapter 1–6 Key Term。可輸入關鍵字篩選（中英皆可）。</p>
+<input id="kt-filter" type="search" placeholder="搜尋 term，例如 elasticity、剩餘、surplus…" style="width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font-size:15px;margin:8px 0">
+<h3>Ch1 Welcome to Economics（24）</h3><div class="tbl"><table><tr><th style="width:22%">Term</th><th>Definition</th><th>中文</th></tr><tr class="kt"><td><b>circular flow diagram</b><br><span class="muted-note">循環流動圖</span></td><td>a diagram that views the economy as consisting of households and firms interacting in a goods and services market and a labor market</td><td>一種將經濟視為由家庭與企業在商品與服務市場及勞動市場中互動的圖示</td></tr><tr class="kt"><td><b>command economy</b><br><span class="muted-note">命令經濟</span></td><td>an economy where economic decisions are passed down from government authority and where the government owns the resources</td><td>一種經濟體系，經濟決策由政府當局下達，且政府擁有資源</td></tr><tr class="kt"><td><b>division of labor</b><br><span class="muted-note">分工</span></td><td>the way in which different workers divide required tasks to produce a good or service</td><td>不同工人分配必須完成的任務以生產商品或服務的方式</td></tr><tr class="kt"><td><b>economics</b><br><span class="muted-note">經濟學</span></td><td>the study of how humans make choices under conditions of scarcity</td><td>研究人在資源稀缺情況下如何做出選擇的學科</td></tr><tr class="kt"><td><b>economies of scale</b><br><span class="muted-note">規模經濟</span></td><td>when the average cost of producing each individual unit declines as total output increases</td><td>隨著總產量增加，每單位產品的平均生產成本下降的現象</td></tr><tr class="kt"><td><b>exports</b><br><span class="muted-note">出口</span></td><td>products (goods and services) made domestically and sold abroad</td><td>在國內生產並銷售到國外的商品與服務</td></tr><tr class="kt"><td><b>fiscal policy</b><br><span class="muted-note">財政政策</span></td><td>economic policies that involve government spending and taxes</td><td>涉及政府支出與稅收的經濟政策</td></tr><tr class="kt"><td><b>globalization</b><br><span class="muted-note">全球化</span></td><td>the trend in which buying and selling in markets have increasingly crossed national borders</td><td>市場中的買賣活動日益跨越國界的趨勢</td></tr><tr class="kt"><td><b>goods and services market</b><br><span class="muted-note">商品與服務市場</span></td><td>a market in which firms are sellers of what they produce and households are buyers</td><td>企業作為賣方提供其生產的產品，家庭作為買方購買的市場</td></tr><tr class="kt"><td><b>gross domestic product (GDP)</b><br><span class="muted-note">國內生產總值（GDP）</span></td><td>measure of the size of total production in an economy</td><td>衡量一個經濟體總生產規模的指標</td></tr><tr class="kt"><td><b>imports</b><br><span class="muted-note">進口</span></td><td>products (goods and services) made abroad and then sold domestically</td><td>在國外生產並在國內銷售的商品與服務</td></tr><tr class="kt"><td><b>labor market</b><br><span class="muted-note">勞動市場</span></td><td>the market in which households sell their labor as workers to business firms or other employers</td><td>家庭將其勞動力出售給企業或其他雇主的市場</td></tr><tr class="kt"><td><b>macroeconomics</b><br><span class="muted-note">總體經濟學</span></td><td>the branch of economics that focuses on broad issues such as growth, unemployment, inflation, and trade balance</td><td>經濟學的一個分支，專注於經濟增長、失業、通貨膨脹與貿易平衡等整體問題</td></tr><tr class="kt"><td><b>market</b><br><span class="muted-note">市場</span></td><td>interaction between potential buyers and sellers; a combination of demand and supply</td><td>潛在買方與賣方之間的互動；需求與供給的結合</td></tr><tr class="kt"><td><b>market economy</b><br><span class="muted-note">市場經濟</span></td><td>an economy where economic decisions are decentralized, private individuals own resources, and businesses supply goods and services based on demand</td><td>經濟決策分散，由私人個人擁有資源，企業依需求提供商品與服務的經濟體系</td></tr><tr class="kt"><td><b>microeconomics</b><br><span class="muted-note">個體經濟學</span></td><td>the branch of economics that focuses on actions of particular agents within the economy, like households, workers, and business firms</td><td>經濟學的一個分支，關注經濟體中具體行為者（如家庭、工人與企業）的行動</td></tr><tr class="kt"><td><b>model</b><br><span class="muted-note">模型</span></td><td>see theory</td><td>參見「理論」</td></tr><tr class="kt"><td><b>monetary policy</b><br><span class="muted-note">貨幣政策</span></td><td>policy that involves altering the level of interest rates, the availability of credit in the economy, and the extent of borrowing</td><td>涉及調整利率水平、信貸供應與借貸規模的政策</td></tr><tr class="kt"><td><b>private enterprise</b><br><span class="muted-note">私人企業制度</span></td><td>system where private individuals or groups of private individuals own and operate the means of production (resources and businesses)</td><td>由私人個人或團體擁有並經營生產要素（資源與企業）的制度</td></tr><tr class="kt"><td><b>scarcity</b><br><span class="muted-note">稀缺</span></td><td>when human wants for goods and services exceed the available supply</td><td>人類對商品與服務的需求超過可供應量的狀態</td></tr><tr class="kt"><td><b>specialization</b><br><span class="muted-note">專業化</span></td><td>when workers or firms focus on particular tasks for which they are well-suited within the overall production process</td><td>工人或企業在整體生產過程中專注於其最擅長的特定任務</td></tr><tr class="kt"><td><b>theory</b><br><span class="muted-note">理論</span></td><td>a representation of an object or situation that is simplified while including enough of the key features to help us understand the object or situation</td><td>對某一事物或情境的簡化表述，但保留足夠關鍵特徵以幫助我們理解該事物或情境</td></tr><tr class="kt"><td><b>traditional economy</b><br><span class="muted-note">傳統經濟</span></td><td>typically an agricultural economy where things are done the same as they have always been done</td><td>通常是農業經濟，事情依照一貫方式進行</td></tr><tr class="kt"><td><b>underground economy</b><br><span class="muted-note">地下經濟</span></td><td>a market where the buyers and sellers make transactions in violation of one or more government regulations</td><td>買賣雙方進行違反一項或多項政府法規交易的市場</td></tr></table></div>
+<h3>Ch2 Choice in a World of Scarcity（15）</h3><div class="tbl"><table><tr><th style="width:22%">Term</th><th>Definition</th><th>中文</th></tr><tr class="kt"><td><b>allocative efficiency</b><br><span class="muted-note">配置效率</span></td><td>when the mix of goods produced represents the mix that society most desires</td><td>當所生產的商品組合正好代表社會最渴望的組合</td></tr><tr class="kt"><td><b>budget constraint</b><br><span class="muted-note">預算約束</span></td><td>all possible consumption combinations of goods that someone can afford, given the prices of goods, when all income is spent; the boundary of the opportunity set</td><td>在所有收入都花光的情況下，根據商品價格，一個人能負擔的所有可能消費組合；即機會集合的邊界</td></tr><tr class="kt"><td><b>comparative advantage</b><br><span class="muted-note">比較優勢</span></td><td>when a country can produce a good at a lower cost in terms of other goods; or, when a country has a lower opportunity cost of production</td><td>當一個國家能以較低的其他商品成本生產某商品，或該國在生產上的機會成本較低</td></tr><tr class="kt"><td><b>invisible hand</b><br><span class="muted-note">看不見的手</span></td><td>Adam Smith&#x27;s concept that individuals&#x27; self-interested behavior can lead to positive social outcomes</td><td>亞當·斯密的概念，指個人基於自利行為，卻能導致積極的社會結果</td></tr><tr class="kt"><td><b>law of diminishing marginal utility</b><br><span class="muted-note">邊際效用遞減法則</span></td><td>as we consume more of a good or service, the utility we get from additional units of the good or service tends to become smaller than what we received from earlier units</td><td>隨著我們消費更多的商品或服務，從額外單位獲得的效用往往比先前單位更小</td></tr><tr class="kt"><td><b>law of diminishing returns</b><br><span class="muted-note">報酬遞減法則</span></td><td>as we add additional increments of resources to producing a good or service, the marginal benefit from those additional increments will decline</td><td>當我們增加更多資源投入某商品或服務的生產時，這些額外投入帶來的邊際效益會下降</td></tr><tr class="kt"><td><b>marginal analysis</b><br><span class="muted-note">邊際分析</span></td><td>examination of decisions on the margin, meaning a little more or a little less from the status quo</td><td>對「邊際」上的決策進行檢視，意即在現狀基礎上多一點或少一點</td></tr><tr class="kt"><td><b>normative statement</b><br><span class="muted-note">規範性陳述</span></td><td>statement which describes how the world should be</td><td>描述世界「應該如何」的說法</td></tr><tr class="kt"><td><b>opportunity cost</b><br><span class="muted-note">機會成本</span></td><td>measures cost by what we give up/forfeit in exchange; opportunity cost measures the value of the forgone alternative</td><td>以放棄或犧牲的東西來衡量成本；機會成本即是被放棄選項的價值</td></tr><tr class="kt"><td><b>opportunity set</b><br><span class="muted-note">機會集合</span></td><td>all possible combinations of consumption that someone can afford given the prices of goods and the individual’s income</td><td>在商品價格和個人收入條件下，一個人能夠負擔的所有可能消費組合</td></tr><tr class="kt"><td><b>positive statement</b><br><span class="muted-note">實證性陳述</span></td><td>statement which describes the world as it is</td><td>描述世界「實際情況」的說法</td></tr><tr class="kt"><td><b>production possibilities frontier (PPF)</b><br><span class="muted-note">生產可能邊界（PPF）</span></td><td>a diagram that shows the productively efficient combinations of two products that an economy can produce given the resources it has available</td><td>一個圖示，顯示在既有資源下，一個經濟體能生產的兩種產品的有效組合</td></tr><tr class="kt"><td><b>productive efficiency</b><br><span class="muted-note">生產效率</span></td><td>when it is impossible to produce more of one good (or service) without decreasing the quantity produced of another good (or service)</td><td>在不減少另一種商品（或服務）產量的情況下，不可能再增加某一種商品（或服務）產量</td></tr><tr class="kt"><td><b>sunk costs</b><br><span class="muted-note">沉沒成本</span></td><td>costs that we make in the past that we cannot recover</td><td>過去已經發生且無法回收的成本</td></tr><tr class="kt"><td><b>utility</b><br><span class="muted-note">效用</span></td><td>satisfaction, usefulness, or value one obtains from consuming goods and services</td><td>一個人從消費商品與服務中獲得的滿足、用途或價值</td></tr></table></div>
+<h3>Ch3 Demand and Supply（36）</h3><div class="tbl"><table><tr><th style="width:22%">Term</th><th>Definition</th><th>中文</th></tr><tr class="kt"><td><b>ceteris paribus</b><br><span class="muted-note">其他條件不變（ceteris paribus）</span></td><td>other things being equal</td><td>其他因素保持不變時</td></tr><tr class="kt"><td><b>complements</b><br><span class="muted-note">互補品</span></td><td>goods that are often used together so that consumption of one good tends to enhance consumption of the other</td><td>經常一起使用的商品，一種商品的消費會提升另一種商品的消費</td></tr><tr class="kt"><td><b>consumer surplus</b><br><span class="muted-note">消費者剩餘</span></td><td>the extra benefit consumers receive from buying a good or service, measured by what the individuals would have been willing to pay minus the amount that they actually paid</td><td>消費者購買商品或服務時獲得的額外利益，衡量方式為願意支付的金額減去實際支付的金額</td></tr><tr class="kt"><td><b>deadweight loss</b><br><span class="muted-note">無謂損失</span></td><td>the loss in social surplus that occurs when a market produces an inefficient quantity</td><td>當市場生產數量效率不佳時造成的社會剩餘損失</td></tr><tr class="kt"><td><b>demand</b><br><span class="muted-note">需求</span></td><td>the relationship between price and the quantity demanded of a certain good or service</td><td>商品或服務的價格與需求量之間的關係</td></tr><tr class="kt"><td><b>demand curve</b><br><span class="muted-note">需求曲線</span></td><td>a graphic representation of the relationship between price and quantity demanded of a certain good or service, with quantity on the horizontal axis and the price on the vertical axis</td><td>圖形化呈現價格與需求量之間關係的曲線，數量在橫軸、價格在縱軸</td></tr><tr class="kt"><td><b>demand schedule</b><br><span class="muted-note">需求表</span></td><td>a table that shows a range of prices for a certain good or service and the quantity demanded at each price</td><td>列出某商品或服務的不同價格，以及在每一價格下的需求量的表格</td></tr><tr class="kt"><td><b>economic surplus</b><br><span class="muted-note">經濟剩餘</span></td><td>see social surplus</td><td>參見「社會剩餘」</td></tr><tr class="kt"><td><b>equilibrium</b><br><span class="muted-note">均衡</span></td><td>the situation where quantity demanded is equal to the quantity supplied; the combination of price and quantity where there is no economic pressure from surpluses or shortages that would cause price or quantity to change</td><td>需求量等於供給量的狀態，此時的價格與數量沒有因過剩或短缺而改變的壓力</td></tr><tr class="kt"><td><b>equilibrium price</b><br><span class="muted-note">均衡價格</span></td><td>the price where quantity demanded is equal to quantity supplied</td><td>需求量等於供給量時的價格</td></tr><tr class="kt"><td><b>equilibrium quantity</b><br><span class="muted-note">均衡數量</span></td><td>the quantity at which quantity demanded and quantity supplied are equal for a certain price level</td><td>在某一價格水平下，需求量與供給量相等的數量</td></tr><tr class="kt"><td><b>excess demand</b><br><span class="muted-note">超額需求</span></td><td>at the existing price, the quantity demanded exceeds the quantity supplied; also called a shortage</td><td>在現有價格下，需求量大於供給量；又稱為短缺</td></tr><tr class="kt"><td><b>excess supply</b><br><span class="muted-note">超額供給</span></td><td>at the existing price, quantity supplied exceeds the quantity demanded; also called a surplus</td><td>在現有價格下，供給量大於需求量；又稱為過剩</td></tr><tr class="kt"><td><b>factors of production</b><br><span class="muted-note">生產要素</span></td><td>the resources such as labor, materials, and machinery that are used to produce goods and services; also called inputs</td><td>用於生產商品與服務的資源，如勞動力、原料和機械；又稱為投入</td></tr><tr class="kt"><td><b>inferior good</b><br><span class="muted-note">劣等品</span></td><td>a good in which the quantity demanded falls as income rises, and in which quantity demanded rises as income falls</td><td>隨收入上升而需求量下降，收入下降而需求量上升的商品</td></tr><tr class="kt"><td><b>inputs</b><br><span class="muted-note">投入</span></td><td>the resources such as labor, materials, and machinery that are used to produce goods and services; also called factors of production</td><td>用於生產商品與服務的資源，如勞動力、原料和機械；又稱為生產要素</td></tr><tr class="kt"><td><b>law of demand</b><br><span class="muted-note">需求法則</span></td><td>the common relationship that a higher price leads to a lower quantity demanded of a certain good or service and a lower price leads to a higher quantity demanded, while all other variables are held constant</td><td>在其他條件不變時，價格上升導致需求量下降，價格下降導致需求量上升的普遍關係</td></tr><tr class="kt"><td><b>law of supply</b><br><span class="muted-note">供給法則</span></td><td>the common relationship that a higher price leads to a greater quantity supplied and a lower price leads to a lower quantity supplied, while all other variables are held constant</td><td>在其他條件不變時，價格上升導致供給量增加，價格下降導致供給量減少的普遍關係</td></tr><tr class="kt"><td><b>normal good</b><br><span class="muted-note">正常品</span></td><td>a good in which the quantity demanded rises as income rises, and in which quantity demanded falls as income falls</td><td>隨收入上升而需求量增加，收入下降而需求量減少的商品</td></tr><tr class="kt"><td><b>price</b><br><span class="muted-note">價格</span></td><td>what a buyer pays for a unit of the specific good or service</td><td>買方為獲得一單位特定商品或服務所支付的金額</td></tr><tr class="kt"><td><b>price ceiling</b><br><span class="muted-note">價格上限</span></td><td>a legal maximum price</td><td>法律規定的最高價格</td></tr><tr class="kt"><td><b>price control</b><br><span class="muted-note">價格管制</span></td><td>government laws to regulate prices instead of letting market forces determine prices</td><td>由政府制定法律來規範價格，而非完全由市場力量決定</td></tr><tr class="kt"><td><b>price floor</b><br><span class="muted-note">價格下限</span></td><td>a legal minimum price</td><td>法律規定的最低價格</td></tr><tr class="kt"><td><b>producer surplus</b><br><span class="muted-note">生產者剩餘</span></td><td>the extra benefit producers receive from selling a good or service, measured by the price the producer actually received minus the price the producer would have been willing to accept</td><td>生產者出售商品或服務時獲得的額外利益，衡量方式為實際收到的價格減去願意接受的最低價格</td></tr><tr class="kt"><td><b>quantity demanded</b><br><span class="muted-note">需求量</span></td><td>the total number of units of a good or service consumers are willing to purchase at a given price</td><td>在特定價格下，消費者願意購買的商品或服務總數量</td></tr><tr class="kt"><td><b>quantity supplied</b><br><span class="muted-note">供給量</span></td><td>the total number of units of a good or service producers are willing to sell at a given price</td><td>在特定價格下，生產者願意出售的商品或服務總數量</td></tr><tr class="kt"><td><b>shift in demand</b><br><span class="muted-note">需求變動</span></td><td>when a change in some economic factor (other than price) causes a different quantity to be demanded at every price</td><td>由於某些非價格因素變化，使得在每一價格下的需求量發生改變</td></tr><tr class="kt"><td><b>shift in supply</b><br><span class="muted-note">供給變動</span></td><td>when a change in some economic factor (other than price) causes a different quantity to be supplied at every price</td><td>由於某些非價格因素變化，使得在每一價格下的供給量發生改變</td></tr><tr class="kt"><td><b>shortage</b><br><span class="muted-note">短缺</span></td><td>at the existing price, the quantity demanded exceeds the quantity supplied; also called excess demand</td><td>在現有價格下，需求量大於供給量；又稱為超額需求</td></tr><tr class="kt"><td><b>social surplus</b><br><span class="muted-note">社會剩餘</span></td><td>the sum of consumer surplus and producer surplus</td><td>消費者剩餘與生產者剩餘之總和</td></tr><tr class="kt"><td><b>substitute</b><br><span class="muted-note">替代品</span></td><td>a good that can replace another to some extent, so that greater consumption of one good can mean less of the other</td><td>能在某種程度上替代另一種商品的商品，因此一種商品消費增加可能意味著另一種商品消費減少</td></tr><tr class="kt"><td><b>supply</b><br><span class="muted-note">供給</span></td><td>the relationship between price and the quantity supplied of a certain good or service</td><td>商品或服務的價格與供給量之間的關係</td></tr><tr class="kt"><td><b>supply curve</b><br><span class="muted-note">供給曲線</span></td><td>a line that shows the relationship between price and quantity supplied on a graph, with quantity supplied on the horizontal axis and price on the vertical axis</td><td>在圖表中顯示價格與供給量關係的曲線，供給量在橫軸，價格在縱軸</td></tr><tr class="kt"><td><b>supply schedule</b><br><span class="muted-note">供給表</span></td><td>a table that shows a range of prices for a good or service and the quantity supplied at each price</td><td>列出某商品或服務的不同價格，以及在每一價格下的供給量的表格</td></tr><tr class="kt"><td><b>surplus</b><br><span class="muted-note">過剩</span></td><td>at the existing price, quantity supplied exceeds the quantity demanded; also called excess supply</td><td>在現有價格下，供給量大於需求量；又稱為超額供給</td></tr><tr class="kt"><td><b>total surplus</b><br><span class="muted-note">總剩餘</span></td><td>see social surplus</td><td>參見「社會剩餘」</td></tr></table></div>
+<h3>Ch4 Labor and Financial Markets（3）</h3><div class="tbl"><table><tr><th style="width:22%">Term</th><th>Definition</th><th>中文</th></tr><tr class="kt"><td><b>interest rate</b><br><span class="muted-note">利率</span></td><td>the “price” of borrowing in the financial market; a rate of return on an investment</td><td>在金融市場中借款的「價格」；同時也是投資的報酬率</td></tr><tr class="kt"><td><b>minimum wage</b><br><span class="muted-note">最低工資</span></td><td>a price floor that makes it illegal for an employer to pay employees less than a certain hourly rate</td><td>一種價格下限，規定雇主不得支付低於特定時薪給員工</td></tr><tr class="kt"><td><b>usury laws</b><br><span class="muted-note">高利貸法</span></td><td>laws that impose an upper limit on the interest rate that lenders can charge</td><td>對放款人可收取的利率設置上限的法律</td></tr></table></div>
+<h3>Ch5 Elasticity（18）</h3><div class="tbl"><table><tr><th style="width:22%">Term</th><th>Definition</th><th>中文</th></tr><tr class="kt"><td><b>constant unitary elasticity</b><br><span class="muted-note">固定單一彈性</span></td><td>when a given percent price change in price leads to an equal percentage change in quantity demanded or supplied</td><td>當價格變動某一百分比時，需求量或供給量會以相同比例變動</td></tr><tr class="kt"><td><b>cross-price elasticity of demand</b><br><span class="muted-note">需求的交叉價格彈性</span></td><td>the percentage change in the quantity of good A that is demanded as a result of a percentage change in the price of good B</td><td>由於商品 B 的價格變動一定百分比，商品 A 的需求量所發生的百分比變化</td></tr><tr class="kt"><td><b>elastic demand</b><br><span class="muted-note">需求富有彈性</span></td><td>when the elasticity of demand is greater than one, indicating a high responsiveness of quantity demanded or supplied to changes in price</td><td>當需求彈性大於 1，表示需求量或供給量對價格變動的反應高度敏感</td></tr><tr class="kt"><td><b>elastic supply</b><br><span class="muted-note">供給富有彈性</span></td><td>when the elasticity of either supply is greater than one, indicating a high responsiveness of quantity demanded or supplied to changes in price</td><td>當供給彈性大於 1，表示供給量或需求量對價格變動的反應高度敏感</td></tr><tr class="kt"><td><b>elasticity</b><br><span class="muted-note">彈性</span></td><td>an economics concept that measures responsiveness of one variable to changes in another variable</td><td>衡量一個變數對另一個變數變動的反應程度的經濟學概念</td></tr><tr class="kt"><td><b>elasticity of savings</b><br><span class="muted-note">儲蓄彈性</span></td><td>the percentage change in the quantity of savings divided by the percentage change in interest rates</td><td>儲蓄數量的百分比變化除以利率的百分比變化</td></tr><tr class="kt"><td><b>inelastic demand</b><br><span class="muted-note">需求缺乏彈性</span></td><td>when the elasticity of demand is less than one, indicating that a 1 percent increase in price paid by the consumer leads to less than a 1 percent change in purchases (and vice versa); this indicates a low responsiveness by consumers to price changes</td><td>當需求彈性小於 1，表示價格上升 1% 僅引起需求量不足 1% 的變化（反之亦然）；顯示消費者對價格變動的反應較低</td></tr><tr class="kt"><td><b>inelastic supply</b><br><span class="muted-note">供給缺乏彈性</span></td><td>when the elasticity of supply is less than one, indicating that a 1 percent increase in price paid to the firm will result in a less than 1 percent increase in production by the firm; this indicates a low responsiveness of the firm to price increases (and vice versa if prices drop)</td><td>當供給彈性小於 1，表示價格上升 1% 僅引起產量不足 1% 的增加（反之亦然）；顯示生產者對價格變動反應較低</td></tr><tr class="kt"><td><b>infinite elasticity</b><br><span class="muted-note">無限彈性</span></td><td>the extremely elastic situation of demand or supply where quantity changes by an infinite amount in response to any change in price; horizontal in appearance</td><td>需求或供給極度有彈性的情況，任何價格變動都會導致數量無限變化；圖形上呈水平線</td></tr><tr class="kt"><td><b>perfect elasticity</b><br><span class="muted-note">完全彈性</span></td><td>see infinite elasticity</td><td>參見「無限彈性」</td></tr><tr class="kt"><td><b>perfect inelasticity</b><br><span class="muted-note">完全無彈性</span></td><td>see zero elasticity</td><td>參見「零彈性」</td></tr><tr class="kt"><td><b>price elasticity</b><br><span class="muted-note">價格彈性</span></td><td>the relationship between the percent change in price resulting in a corresponding percentage change in the quantity demanded or supplied</td><td>價格百分比變動與需求量或供給量相應百分比變動之間的關係</td></tr><tr class="kt"><td><b>price elasticity of demand</b><br><span class="muted-note">需求的價格彈性</span></td><td>percentage change in the quantity demanded of a good or service divided the percentage change in price</td><td>商品或服務需求量的百分比變化除以價格的百分比變化</td></tr><tr class="kt"><td><b>price elasticity of supply</b><br><span class="muted-note">供給的價格彈性</span></td><td>percentage change in the quantity supplied divided by the percentage change in price</td><td>供給量的百分比變化除以價格的百分比變化</td></tr><tr class="kt"><td><b>tax incidence</b><br><span class="muted-note">稅收歸宿</span></td><td>manner in which the tax burden is divided between buyers and sellers</td><td>稅收負擔在買方與賣方之間的分配方式</td></tr><tr class="kt"><td><b>unitary elasticity</b><br><span class="muted-note">單一彈性</span></td><td>when the calculated elasticity is equal to one indicating that a change in the price of the good or service results in a proportional change in the quantity demanded or supplied</td><td>當計算出的彈性等於 1，表示價格變動會導致需求量或供給量按比例變動</td></tr><tr class="kt"><td><b>wage elasticity of labor supply</b><br><span class="muted-note">勞動供給的工資彈性</span></td><td>the percentage change in hours worked divided by the percentage change in wages</td><td>工作時數的百分比變化除以工資的百分比變化</td></tr><tr class="kt"><td><b>zero inelasticity</b><br><span class="muted-note">零彈性</span></td><td>the highly inelastic case of demand or supply in which a percentage change in price, no matter how large, results in zero change in the quantity; vertical in appearance</td><td>需求或供給極度無彈性的情況，價格變動無論多大，數量完全不變；圖形上呈垂直線</td></tr></table></div>
+<h3>Ch6 Consumer Choices（10）</h3><div class="tbl"><table><tr><th style="width:22%">Term</th><th>Definition</th><th>中文</th></tr><tr class="kt"><td><b>behavioral economics</b><br><span class="muted-note">行為經濟學</span></td><td>a branch of economics that seeks to enrich the understanding of decision-making by integrating the insights of psychology and by investigating how given dollar amounts can mean different things to individuals depending on the situation</td><td>經濟學的一個分支，透過結合心理學的洞見，並探討在不同情境下，相同金額對個體可能具有不同意義，以加深對決策過程的理解</td></tr><tr class="kt"><td><b>budget constraint (or budget line)</b><br><span class="muted-note">預算約束（或預算線）</span></td><td>shows the possible combinations of two goods that are affordable given a consumer’s limited income</td><td>顯示在消費者有限收入下，能夠負擔的兩種商品的可能組合</td></tr><tr class="kt"><td><b>consumer equilibrium</b><br><span class="muted-note">消費者均衡</span></td><td>point on the budget line where the consumer gets the most satisfaction; this occurs when the ratio of the prices of goods is equal to the ratio of the marginal utilities.</td><td>預算線上消費者獲得最大滿足的位置；當商品的價格比等於邊際效用比時發生</td></tr><tr class="kt"><td><b>diminishing marginal utility</b><br><span class="muted-note">邊際效用遞減</span></td><td>the common pattern that each marginal unit of a good consumed provides less of an addition to utility than the previous unit</td><td>常見的模式，指每增加消費一單位商品時，所帶來的額外效用比前一單位少</td></tr><tr class="kt"><td><b>fungible</b><br><span class="muted-note">可替代性</span></td><td>the idea that units of a good, such as dollars, ounces of gold, or barrels of oil are capable of mutual substitution with each other and carry equal value to the individual</td><td>指商品的單位（如美元、黃金盎司或石油桶）能相互替換，並對個體具有相同價值</td></tr><tr class="kt"><td><b>income effect</b><br><span class="muted-note">所得效果</span></td><td>a higher price means that, in effect, the buying power of income has been reduced, even though actual income has not changed; always happens simultaneously with a substitution effect</td><td>當價格上升時，實際收入雖未改變，但購買力已下降；此效果總是與替代效果同時發生</td></tr><tr class="kt"><td><b>marginal utility</b><br><span class="muted-note">邊際效用</span></td><td>the additional utility provided by one additional unit of consumption</td><td>由多消費一單位商品所帶來的額外效用</td></tr><tr class="kt"><td><b>marginal utility per dollar</b><br><span class="muted-note">單位貨幣邊際效用</span></td><td>the additional satisfaction gained from purchasing a good given the price of the product; MU/Price</td><td>依據商品價格所獲得的額外滿足；公式為 MU/價格</td></tr><tr class="kt"><td><b>substitution effect</b><br><span class="muted-note">替代效果</span></td><td>when a price changes, consumers have an incentive to consume less of the good with a relatively higher price and more of the good with a relatively lower price; always happens simultaneously with an income effect</td><td>當價格變動時，消費者傾向於少買相對價格較高的商品，而多買相對價格較低的商品；此效果總是與所得效果同時發生</td></tr><tr class="kt"><td><b>total utility</b><br><span class="muted-note">總效用</span></td><td>satisfaction derived from consumer choices</td><td>消費者選擇所帶來的總滿足感</td></tr></table></div>
+</section>
+</main>
+</div>
+
+<button class="themebtn" id="themebtn" type="button">切換深淺色</button>
+<dialog id="lb"><img alt=""><p></p></dialog>
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('themebtn');
+  try{var t=localStorage.getItem('theme'); if(t) root.setAttribute('data-theme',t);}catch(e){}
+  btn.addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+    var next=cur==='dark'?'light':'dark'; root.setAttribute('data-theme',next);
+    try{localStorage.setItem('theme',next);}catch(e){}
+  });
+})();
+(function(){
+  var lb=document.getElementById('lb'), im=lb.querySelector('img'), cap=lb.querySelector('p');
+  document.querySelectorAll('.fig img').forEach(function(el){
+    el.addEventListener('click',function(){
+      im.src=el.src; im.alt=el.alt; cap.textContent=el.alt;
+      if(lb.showModal) lb.showModal(); else window.open(el.src);
+    });
+  });
+  lb.addEventListener('click',function(){lb.close();});
+})();
+</script>
+<script>
+(function(){var i=document.getElementById('kt-filter');if(!i)return;
+i.addEventListener('input',function(){var q=i.value.trim().toLowerCase();
+document.querySelectorAll('tr.kt').forEach(function(r){r.style.display=!q||r.textContent.toLowerCase().indexOf(q)>-1?'':'none';});});})();
+</script>
+</body>
+</html>
